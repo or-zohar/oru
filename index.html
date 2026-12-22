@@ -99,13 +99,14 @@ nav a:hover::after{right:0}
 .b-jacket{grid-area:16/2/26/4}
 .b-leaf{grid-area:16/4/26/6}
 .b-moss{grid-area:26/2/36/4}
-.b-hoodie{grid-area:26/4/36/6}
+.b-hoodie{grid-area:36/2/52/4}
 .b-stone{grid-area:26/6/31/7}
 .b-hand{grid-area:36/1/41/2}
-.b-roots{grid-area:36/4/44/7}
-.b-boxdots{grid-area:50/4/53/5}
-.b-boxopen{grid-area:44/2/50/4}
-.b-facts{grid-area:50/5/53/7;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--gap);padding-left:var(--gap);font-size:13px}
+.b-field{grid-area:36/4/52/7}
+.b-roots{grid-area:52/1/60/4}
+.b-boxdots{grid-area:66/6/69/7}
+.b-boxopen{grid-area:60/4/66/6}
+.b-facts{grid-area:66/4/69/6;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--gap);padding:0 var(--gap);font-size:13px}
 .b-facts div{border-top:1px solid var(--line);padding-top:8px}
 
 /* ---------- footer ---------- */
@@ -140,7 +141,7 @@ footer .col a:hover{color:var(--grey)}
   .hero figure,.hero .caption,.hero h1{grid-column:1/7}
   .product{grid-column:span 2}.product.wide{grid-column:span 3}
   .b-text{grid-column:4/7;font-size:14px}
-  .b-facts{grid-area:44/4/50/7}
+  .b-facts{grid-area:60/1/66/4;padding-left:0;padding-right:var(--gap)}
   footer .c1{grid-column:1/7;margin-bottom:28px}footer .c2{grid-column:1/3}footer .c3{grid-column:3/5}footer .c4{grid-column:5/7}
 }
 @media (max-width:640px){
@@ -154,14 +155,15 @@ footer .col a:hover{color:var(--grey)}
   .b-hand{grid-area:12/5/17/7}
   .b-jacket{grid-area:12/1/21/5}
   .b-text{grid-area:21/1/22/7;padding:32px 0 40px;font-size:15px}
-  .b-leaf{grid-area:22/3/32/7}
-  .b-stone{grid-area:32/1/37/3}
-  .b-moss{grid-area:41/1/51/5}
-  .b-hoodie{grid-area:32/3/41/7}
-  .b-roots{grid-area:51/1/59/7}
-  .b-boxdots{grid-area:65/5/68/7}
-  .b-boxopen{grid-area:59/3/65/7}
-  .b-facts{grid-area:68/1/69/7;padding:32px 0 0}
+  .b-leaf{grid-area:38/3/48/7}
+  .b-stone{grid-area:48/1/53/3}
+  .b-moss{grid-area:57/1/67/5}
+  .b-hoodie{grid-area:48/3/57/7}
+  .b-field{grid-area:22/1/38/7}
+  .b-roots{grid-area:67/1/75/7}
+  .b-boxdots{grid-area:81/5/84/7}
+  .b-boxopen{grid-area:75/3/81/7}
+  .b-facts{grid-area:84/1/85/7;padding:32px 0 0}
   .board .flat figcaption{left:0}
   footer .c2{grid-column:1/4}footer .c3{grid-column:4/7}
   footer .c4{grid-column:1/7;text-align:left;margin-top:20px}
@@ -218,8 +220,8 @@ footer .col a:hover{color:var(--grey)}
         <div class="info"><span class="num label">02</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Stone</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
       </article>
-      <article class="product" data-name="Camp Cap — Bone">
-        <div class="img"><img class="main" src="assets/img/cap-cream.jpg" alt="ORU camp cap in bone" loading="lazy"></div>
+      <article class="product has-alt" data-name="Camp Cap — Bone">
+        <div class="img"><img class="main" src="assets/img/cap-cream.jpg" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/ed-field.jpg" alt="" loading="lazy"></div>
         <div class="info"><span class="num label">03</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Bone</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
       </article>
@@ -250,6 +252,7 @@ footer .col a:hover{color:var(--grey)}
       <figure class="b-hoodie flat"><img src="assets/img/flat-hoodie.jpg" alt="Technical flat drawing of the hoodie, front and back" loading="lazy"></figure>
       <figure class="b-stone"><img src="assets/img/stone-2.jpg" alt="Volcanic stone on grey" loading="lazy"></figure>
       <figure class="b-hand"><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"></figure>
+      <figure class="b-field"><img src="assets/img/ed-field.jpg" alt="Person in the bone camp cap and a white tee walking through a green field" loading="lazy"></figure>
       <figure class="b-roots"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"></figure>
       <figure class="b-boxdots"><img src="assets/img/box-dots.jpg" alt="Closed ORU box with a dotted lid" loading="lazy"></figure>
       <figure class="b-boxopen"><img src="assets/img/box-open.jpg" alt="Open black ORU box with See you outside printed on the floor" loading="lazy"></figure>
