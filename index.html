@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORU website</title>
-<meta name="claude:search" content="A minimalist brand website for ORU, a unisex outdoor clothing label. Visitors browse a small shop of camp caps, a hoodie and a rain shell on white, read an editorial journal of outdoor photos, and learn about the brand. Clean white layout with a dotted typeface, slowly drifting pale grey dots and small ticket icons, like a fashion lookbook or online store.">
-<meta name="description" content="ORU. Crafted & designed in Israel. Unisex, one size. For the light seekers, the makers and the long way home takers.">
+<meta name="claude:search" content="A minimalist brand website for ORU, a unisex outdoor clothing label. Visitors see one large forest photo, browse a small shop of camp caps, a hoodie and a rain shell on white, and read about the brand beside photos and garment drawings. Clean white layout on a square grid with a dotted typeface, like a fashion lookbook or online store.">
+<meta name="description" content="ORU. Crafted & designed in Israel. Unisex, one size. See you outside.">
 <link rel="icon" href="assets/img/oru-logo.png">
 <style>
 @font-face{font-family:"Dx";src:url("assets/fonts/DxGrafik-SemiBold.otf") format("opentype");font-weight:600;font-display:swap}
@@ -46,40 +46,28 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 header .grid{align-items:center;height:96px}
 .logo{grid-column:1/3}
 .logo img{width:126px}
-nav{grid-column:5/9;display:flex;gap:clamp(16px,2.4vw,40px)}
+nav{grid-column:4/9;display:flex;gap:clamp(16px,2.4vw,40px)}
 nav a,.bag{font-size:13px;position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .35s ease}
 nav a:hover::after{right:0}
 .bag b{font-family:"Dots";font-weight:400;color:var(--grey);margin-left:4px}
 
 /* ---------- hero ---------- */
-.hero{padding-top:clamp(48px,8vw,120px)}
 .hero .meta{grid-column:1/4;align-self:end}
 .hero .meta p+p{margin-top:2px}
-.hero figure{grid-column:5/11}
-.hero h1{grid-column:1/13;margin-top:clamp(40px,6vw,96px);font-size:clamp(44px,9.6vw,168px);line-height:.88;letter-spacing:-.045em;font-weight:600}
+.hero figure{grid-column:4/13}
+.hero figure img{height:max(460px,calc(100svh - 120px));object-fit:cover;object-position:50% 48%}
+.hero h1{grid-column:1/13;margin-top:clamp(28px,4vw,64px);font-size:clamp(44px,12.6vw,232px);line-height:.88;letter-spacing:-.045em;font-weight:600;white-space:nowrap}
 .hero h1 .soft{color:var(--grey)}
-.hero .caption{grid-column:5/11;display:flex;justify-content:space-between;margin-top:10px}
-
-/* ---------- manifesto ---------- */
-.manifesto{margin-top:var(--space)}
-.manifesto .label{grid-column:1/4}
-.manifesto p.big{grid-column:5/12;font-size:clamp(22px,2.6vw,38px);line-height:1.14;letter-spacing:-.02em}
-.manifesto p.big span{color:var(--grey)}
-.manifesto .sign{grid-column:5/12;margin-top:40px;display:flex;gap:40px}
-
-/* ---------- section heads ---------- */
-.head{margin-top:var(--space);margin-bottom:clamp(32px,4vw,56px);align-items:end}
-.head .label{grid-column:1/4}
-.head h2{grid-column:5/10;font-size:clamp(28px,3.4vw,52px);line-height:1;letter-spacing:-.035em}
-.head .aside{grid-column:10/13;justify-self:end;text-align:right}
 
 /* ---------- products ---------- */
-.shop{row-gap:clamp(48px,6vw,96px)}
+/* placed like the ticket icons: one up, two down / one up, one down */
+#shop{padding-top:clamp(40px,4vw,72px);scroll-margin-top:60px}
+.shop{row-gap:clamp(32px,4vw,64px);align-items:start;--step:clamp(90px,14vw,240px)}
 .product{grid-column:span 4;cursor:pointer}
 .product.wide{grid-column:span 6}
-.product.wide .img{aspect-ratio:1/1}
-.product .img{position:relative;background:#fff;overflow:hidden;aspect-ratio:4/5}
+.product.down{margin-top:var(--step)}
+.product .img{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1}
 .product .img img{position:absolute;inset:0;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .product .img img.alt{opacity:0}
 .product:hover .img img.main{transform:scale(1.03)}
@@ -95,64 +83,32 @@ nav a:hover::after{right:0}
 .swatches{display:flex;gap:6px;margin-top:10px;padding-left:calc(2ch + 14px)}
 .swatches i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
 
-/* ---------- for the ---------- */
-.forthe{margin-top:var(--space)}
-.forthe .who{color:var(--grey);grid-column:1/5;font-size:clamp(28px,3.4vw,52px);letter-spacing:-.03em;align-self:start;position:sticky;top:130px}
-.forthe ul{grid-column:5/12;list-style:none}
-.forthe li{font-size:clamp(28px,3.4vw,52px);line-height:1.06;letter-spacing:-.035em;display:flex;align-items:baseline;gap:20px;transition:color .3s}
-.forthe li small{font-family:"Dots";font-weight:400;font-size:13px;color:var(--grey);min-width:2.2ch;letter-spacing:0}
-.forthe ul:hover li{color:#d6d6d6}
-.forthe ul li:hover{color:var(--ink)}
-
-/* ---------- editorial ---------- */
-.editorial{row-gap:clamp(48px,6vw,96px)}
-.editorial figure figcaption{display:flex;justify-content:space-between;margin-top:10px}
-.e1{grid-column:1/6}
-.e2{grid-column:8/13;margin-top:clamp(80px,14vw,240px)}
-.e3{grid-column:3/7}
-.e4{grid-column:8/11;align-self:end}
-.e5{grid-column:1/13}
-.e5 img{aspect-ratio:16/8;object-fit:cover;object-position:50% 55%}
-.e6{grid-column:2/5}
-.e7{grid-column:6/9;margin-top:clamp(60px,10vw,180px)}
-.e8{grid-column:10/13}
-.quote{grid-column:1/13;text-align:center;padding-block:clamp(40px,6vw,96px)}
-.quote p{font-size:clamp(22px,2.6vw,38px);letter-spacing:-.02em;line-height:1.15}
-
-/* ---------- about ---------- */
-.about .label{grid-column:1/4}
-.about .text{grid-column:5/9;font-size:15px;line-height:1.5}
-.about .text p+p{margin-top:1.2em}
-.about .facts{grid-column:10/13;display:grid;gap:22px;align-content:start}
-.about .facts div{border-top:1px solid var(--line);padding-top:10px}
-.about .facts dd{margin-top:2px}
-.process{margin-top:clamp(64px,8vw,128px);align-items:end}
-.process figure:nth-child(1){grid-column:5/8}
-.process figure:nth-child(2){grid-column:9/11}
-.process figure:nth-child(3){grid-column:11/13}
-.process figcaption{margin-top:10px}
-
-/* ---------- packaging ---------- */
-.pack .p1{grid-column:1/8}
-.pack .txt{grid-column:9/13;align-self:end}
-.pack .txt p.big{font-size:clamp(20px,2vw,28px);line-height:1.15;letter-spacing:-.02em;margin-top:16px}
-.pack .txt p.small{margin-top:16px;color:#444;max-width:34ch;font-size:13px}
-.pack .p2{grid-column:9/13;margin-top:clamp(48px,6vw,96px)}
-.pack .p3{grid-column:3/8;margin-top:clamp(48px,6vw,96px)}
-
-/* ---------- newsletter ---------- */
-.letters{margin-top:var(--space)}
-.letters .label{grid-column:1/4}
-.letters h3{grid-column:5/10;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.02em;line-height:1.1}
-.letters form{grid-column:5/10;margin-top:32px;display:flex;border-bottom:1px solid var(--ink)}
-.letters input{flex:1;font:inherit;font-size:15px;border:0;outline:0;padding:12px 0;background:transparent;color:var(--ink)}
-.letters input::placeholder{color:#bdbdbd}
-.letters button{font-size:13px}
-.letters .msg{grid-column:5/10;margin-top:12px;min-height:1.5em}
+/* ---------- about: a board of squares, corners touching ---------- */
+#about{padding:var(--space) var(--margin) 0;scroll-margin-top:0}
+.boardwrap{container-type:inline-size}
+.board{--cell:calc(100cqw/6);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(var(--cell),auto)}
+.board figure{position:relative;min-height:0}
+.board figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board .flat img{object-fit:contain;padding:9%}
+.board .flat figcaption{position:absolute;left:var(--gap);bottom:0}
+.b-head{grid-area:1/4/2/7;padding-left:var(--gap)}
+.b-head h2{margin-top:14px;font-size:clamp(28px,3.9vw,68px);line-height:.98;letter-spacing:-.04em}
+.b-text{grid-area:2/4/4/6;padding:0 0 var(--gap) var(--gap);align-self:end;font-size:15px;line-height:1.5}
+.b-text p+p{margin-top:1.1em}
+.b-river{grid-area:1/1/4/4}
+.b-jacket{grid-area:4/2/6/4}
+.b-leaf{grid-area:4/4/6/6}
+.b-moss{grid-area:6/2/8/4}
+.b-moss img{object-position:50% 0}
+.b-hoodie{grid-area:6/4/8/6}
+.b-stone{grid-area:6/6/7/7}
+.b-hand{grid-area:8/1/9/2}
+.b-roots{grid-area:8/4/10/7}
+.b-facts{grid-area:9/1/10/4;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--gap);padding-right:var(--gap);font-size:13px}
+.b-facts div{border-top:1px solid var(--line);padding-top:8px}
 
 /* ---------- footer ---------- */
-footer{margin-top:var(--space);padding-bottom:28px;padding-top:28px;border-top:1px solid var(--line)}
-footer .big{grid-column:1/13;font-family:"Dots";font-weight:400;color:var(--grey);font-size:clamp(40px,10.4vw,180px);line-height:.9;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;margin-bottom:clamp(40px,5vw,72px)}
+footer{margin-top:clamp(64px,8vw,120px);padding-bottom:28px;padding-top:28px;border-top:1px solid var(--line)}
 footer .col{font-size:13px;line-height:1.7}
 footer .c1{grid-column:1/4}
 footer .c1 img{width:64px;margin-bottom:14px}
@@ -160,10 +116,6 @@ footer .c2{grid-column:5/7}
 footer .c3{grid-column:7/9}
 footer .c4{grid-column:10/13;text-align:right}
 footer .col a:hover{color:var(--grey)}
-
-/* ---------- floating ticket dots (behind everything) ---------- */
-#drift{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main,footer{position:relative;z-index:1}
 
 /* ---------- ticket icons + bag, top right ---------- */
 .hright{grid-column:9/13;justify-self:end;display:flex;align-items:center;gap:clamp(18px,2vw,32px)}
@@ -175,39 +127,46 @@ main,footer{position:relative;z-index:1}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font-size:13px;padding:12px 18px;transition:.4s;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- reveal ---------- */
-.reveal{}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product .img img{transition:none}}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   :root{--cols:6}
-  nav{display:none}
-  .logo{grid-column:1/3}.hright{grid-column:3/7;gap:16px}.icons{gap:7px}.icons svg{height:13px}
-  .hero .meta{grid-column:1/7;order:2;margin-top:16px}
-  .hero figure{grid-column:1/7}
-  .hero .caption{grid-column:1/7}
-  .hero h1{grid-column:1/7}
-  .manifesto .label,.head .label,.about .label,.letters .label{grid-column:1/7;margin-bottom:20px}
-  .manifesto p.big,.manifesto .sign,.head h2,.letters h3,.letters form,.letters .msg{grid-column:1/7}
-  .head .aside{grid-column:1/7;justify-self:start;text-align:left;margin-top:12px}
-  .product,.product.wide{grid-column:span 3}
-  .forthe .who{grid-column:1/7;position:static;margin-bottom:16px}
-  .forthe ul{grid-column:1/7}
-  .e1{grid-column:1/6}.e2{grid-column:2/7;margin-top:0}
-  .e3{grid-column:1/4}.e4{grid-column:4/7}
-  .e5{grid-column:1/7}
-  .e6{grid-column:1/4}.e7{grid-column:4/7;margin-top:80px}.e8{grid-column:2/6}
-  .quote{grid-column:1/7}
-  .about .text{grid-column:1/7}.about .facts{grid-column:1/7;margin-top:40px;grid-template-columns:1fr 1fr}
-  .process figure:nth-child(1){grid-column:1/4}.process figure:nth-child(2){grid-column:4/6}.process figure:nth-child(3){grid-column:6/7}
-  .pack .p1{grid-column:1/7}.pack .txt{grid-column:1/7;margin-top:32px}.pack .p2{grid-column:1/4}.pack .p3{grid-column:4/7}
+  .logo{grid-column:1/3}
+  nav{grid-column:3/5;gap:16px}
+  .hright{grid-column:5/7;gap:16px}.icons{gap:7px}.icons svg{height:13px}
+  .hero figure,.hero .meta,.hero h1{grid-column:1/7}
+  .hero .meta{order:2;margin-top:12px}.hero h1{order:3}
+  .product{grid-column:span 2}
+  .product.wide{grid-column:span 3}
+  .b-text{grid-column:4/7;font-size:14px}
   footer .c1{grid-column:1/7;margin-bottom:28px}footer .c2{grid-column:1/3}footer .c3{grid-column:3/5}footer .c4{grid-column:5/7}
 }
-@media (max-width:560px){
-  .product,.product.wide{grid-column:1/7}
-  .process figure:nth-child(3){display:none}.process figure:nth-child(2){grid-column:4/7}
+@media (max-width:640px){
+  header .grid{height:84px}
+  nav{display:none}
+  .hright{grid-column:3/7}
+  .hero figure img{height:max(420px,calc(100svh - 210px))}
+  /* products step left, right, left down the page */
+  .shop{row-gap:28px}
+  .product,.product.wide{grid-column:1/5}
+  .product.wide{grid-column:1/6}
+  .product:nth-child(even){grid-column:3/7}
+  .product.wide:nth-child(even){grid-column:2/7}
+  .product.down{margin-top:0}
+  .b-head{grid-area:1/1/2/7;padding:0 0 28px}
+  .b-river{grid-area:2/1/6/5}
+  .b-hand{grid-area:6/5/8/7}
+  .b-jacket{grid-area:6/1/10/5}
+  .b-text{grid-area:10/1/11/7;padding:32px 0 40px;font-size:15px}
+  .b-leaf{grid-area:11/3/15/7}
+  .b-stone{grid-area:15/1/17/3}
+  .b-moss{grid-area:19/1/23/5}
+  .b-hoodie{grid-area:15/3/19/7}
+  .b-roots{grid-area:23/1/27/7}
+  .b-facts{grid-area:27/1/28/7;padding:32px 0 0}
+  .board .flat figcaption{left:0}
+  footer .c2{grid-column:1/4}footer .c3{grid-column:4/7}
   footer .c4{grid-column:1/7;text-align:left;margin-top:20px}
 }
 </style>
@@ -215,16 +174,13 @@ main,footer{position:relative;z-index:1}
 <body>
 
 <div class="grid-overlay" aria-hidden="true"><div class="grid" id="gridcols"></div></div>
-<canvas id="drift" aria-hidden="true"></canvas>
 
 <header>
   <div class="grid">
     <a class="logo" href="#top" aria-label="ORU home"><img src="assets/img/oru-logo.png" alt="ORU"></a>
     <nav>
       <a href="#shop">Shop</a>
-      <a href="#journal">Journal</a>
       <a href="#about">About</a>
-      <a href="#letters">Letters</a>
     </nav>
     <div class="hright">
       <span class="icons" aria-hidden="true">
@@ -247,152 +203,70 @@ main,footer{position:relative;z-index:1}
       <p class="label">One size · 20 26</p>
       <p class="label">Crafted &amp; designed @ [Israel]</p>
     </div>
-    <figure class="reveal"><img src="assets/img/hero-pink-cap.jpg" alt="Model in the forest wearing the ORU camp cap in dusk pink and a pale rain shell"></figure>
-    <div class="caption"><span class="label">Fig. 01</span><span class="label">Camp cap — Dusk</span></div>
-    <h1 class="reveal">See you <span class="soft">outside.</span></h1>
-  </section>
-
-  <!-- MANIFESTO -->
-  <section class="manifesto grid reveal">
-    <p class="label">(About)</p>
-    <p class="big">For the ones with soil on their boots and questions in their pockets. For hands that make, and eyes that wander. <span>For mornings on the trail and afternoons that smell of coffee.</span></p>
-    <div class="sign"><span class="label">Worn by anyone</span><span class="label">Rooted in everything</span></div>
+    <figure><img src="assets/img/hero-pink-cap.jpg" alt="Model in the forest wearing the ORU camp cap in dusk pink and a pale rain shell"></figure>
+    <h1>See you <span class="soft">outside.</span></h1>
   </section>
 
   <!-- SHOP -->
   <section id="shop">
-    <div class="head grid">
-      <p class="label">(Collection 001)</p>
-      <h2>Five pieces for going out and staying out.</h2>
-      <p class="aside label">Unisex<br>One size</p>
-    </div>
     <div class="shop grid">
-      <article class="product reveal has-alt" data-name="Camp Cap — Dusk">
+      <article class="product down has-alt" data-name="Camp Cap — Dusk">
         <div class="img"><img class="main" src="assets/img/cap-pink.jpg" alt="ORU camp cap in dusk pink" loading="lazy"><img class="alt" src="assets/img/hero-pink-cap.jpg" alt="" loading="lazy"></div>
         <div class="info"><span class="num label">01</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Dusk</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
       </article>
-      <article class="product reveal has-alt" data-name="Camp Cap — Stone">
+      <article class="product has-alt" data-name="Camp Cap — Stone">
         <div class="img"><img class="main" src="assets/img/cap-grey.jpg" alt="ORU camp cap in stone grey" loading="lazy"><img class="alt" src="assets/img/grey-cap-river.jpg" alt="" loading="lazy"></div>
         <div class="info"><span class="num label">02</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Stone</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
       </article>
-      <article class="product reveal" data-name="Camp Cap — Bone">
+      <article class="product down" data-name="Camp Cap — Bone">
         <div class="img"><img class="main" src="assets/img/cap-cream.jpg" alt="ORU camp cap in bone" loading="lazy"></div>
         <div class="info"><span class="num label">03</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Bone</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
       </article>
-      <article class="product wide reveal" data-name="Hoodie — Washed Black">
+      <article class="product wide down" data-name="Hoodie — Washed Black">
         <div class="img"><img class="main" src="assets/img/hoodie.jpg" alt="ORU hoodie in washed black" loading="lazy"></div>
         <div class="info"><span class="num label">04</span><span>Heavy Hoodie</span><span class="price"><i class="cur">$</i>115</span><span class="color">Washed Black</span><button class="add">Add +</button></div>
       </article>
-      <article class="product wide reveal" data-name="Rain Shell — Pale Moss">
+      <article class="product wide" data-name="Rain Shell — Pale Moss">
         <div class="img"><img class="main" src="assets/img/jacket.jpg" alt="ORU rain shell in pale moss" loading="lazy"></div>
         <div class="info"><span class="num label">05</span><span>Rain Shell</span><span class="price"><i class="cur">$</i>150</span><span class="color">Pale Moss</span><button class="add">Add +</button></div>
       </article>
     </div>
   </section>
 
-  <!-- FOR THE -->
-  <section class="forthe grid">
-    <p class="who">For the</p>
-    <ul>
-      <li>light seekers</li>
-      <li>creatives</li>
-      <li>late bloomers</li>
-      <li>booty shakers</li>
-      <li>heart minded</li>
-      <li>curious souls</li>
-      <li>makers</li>
-      <li>in betweeners</li>
-      <li>wild</li>
-      <li>deep feelers</li>
-      <li>off key singers</li>
-      <li>long way home takers</li>
-    </ul>
-  </section>
-
-  <!-- JOURNAL / EDITORIAL -->
-  <section id="journal">
-    <div class="head grid">
-      <p class="label">(Journal)</p>
-      <h2>Notes from the long way home.</h2>
-      <p class="aside label">Chapter 01<br>Water, moss, stone</p>
-    </div>
-    <div class="editorial grid">
-      <figure class="e1 reveal"><img src="assets/img/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"><figcaption><span class="label">02</span><span class="label">Riverbed, 06:40</span></figcaption></figure>
-      <figure class="e2 reveal"><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green hoodie among leaves" loading="lazy"><figcaption><span class="label">03</span><span class="label">Soil &amp; soft cotton</span></figcaption></figure>
-      <figure class="e3 reveal"><img src="assets/img/ed-moss.jpg" alt="" loading="lazy"><figcaption><span class="label">04</span><span class="label">Moss</span></figcaption></figure>
-      <figure class="e4 reveal"><img src="assets/img/ed-hand.jpg" alt="" loading="lazy"><figcaption><span class="label">05</span><span class="label">Hands that make</span></figcaption></figure>
-      <div class="quote reveal"><p class="dots">Life is full of imperfections.</p><p>Wear them well.</p></div>
-      <figure class="e5 reveal"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"><figcaption><span class="label">06</span><span class="label">Rooted in everything</span></figcaption></figure>
-      <figure class="e6 reveal"><img src="assets/img/ed-shell.jpg" alt="Translucent shell jacket against white" loading="lazy"><figcaption><span class="label">07</span><span class="label">See-through</span></figcaption></figure>
-      <figure class="e7 reveal"><img src="assets/img/stone-1.jpg" alt="" loading="lazy"><figcaption><span class="label">08</span><span class="label">Stone, found</span></figcaption></figure>
-      <figure class="e8 reveal"><img src="assets/img/ed-shadow.jpg" alt="" loading="lazy"><figcaption><span class="label">09</span><span class="label">Leaf shadow</span></figcaption></figure>
-    </div>
-  </section>
-
   <!-- ABOUT -->
   <section id="about">
-    <div class="head grid">
-      <p class="label">(The brand)</p>
-      <h2>Worn by anyone. Rooted in everything.</h2>
-    </div>
-    <div class="about grid">
-      <p class="label">ORU / אורו</p>
-      <div class="text reveal">
+    <div class="boardwrap"><div class="board">
+      <div class="b-head"><p class="label">(The brand)</p><h2>Worn by anyone.<br>Rooted in everything.</h2></div>
+      <figure class="b-river"><img src="assets/img/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"></figure>
+      <div class="b-text">
         <p>ORU began with a simple idea: the best days happen outside. On a trail before sunrise, on a rooftop after midnight, on the long way home that you took on purpose.</p>
         <p>We make a small number of things, slowly. Each piece is crafted and designed in Israel, cut unisex and in one size, so it belongs to whoever reaches for it first. No seasons, no noise. Just honest shapes, soft colours borrowed from stone, moss and dusk, and fabrics that get better the more you live in them.</p>
         <p>Our mark is built from three simple forms — a circle, a seed and an arch. An O, an R, a U. Light, growth and shelter. Everything we make comes back to those three things.</p>
       </div>
-      <dl class="facts reveal">
+      <figure class="b-jacket flat"><img src="assets/img/flat-jacket.jpg" alt="Technical flat drawing of the shell" loading="lazy"></figure>
+      <figure class="b-leaf"><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green garment among leaves" loading="lazy"></figure>
+      <figure class="b-moss"><img src="assets/img/ed-moss.jpg" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"></figure>
+      <figure class="b-hoodie flat"><img src="assets/img/flat-hoodie.jpg" alt="Technical flat drawing of the hoodie, front and back" loading="lazy"></figure>
+      <figure class="b-stone"><img src="assets/img/stone-2.jpg" alt="Volcanic stone on grey" loading="lazy"></figure>
+      <figure class="b-hand"><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"></figure>
+      <figure class="b-roots"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"></figure>
+      <dl class="b-facts">
         <div><dt class="label">Origin</dt><dd>Crafted &amp; designed @ Israel</dd></div>
         <div><dt class="label">Fit</dt><dd>Unisex · One size</dd></div>
         <div><dt class="label">Edition</dt><dd>No. 001 · 2026</dd></div>
         <div><dt class="label">Sign-off</dt><dd>See you outside.</dd></div>
       </dl>
-    </div>
-    <div class="process grid">
-      <figure class="reveal"><img src="assets/img/flat-jacket.jpg" alt="Technical flat drawing of the shell" loading="lazy"><figcaption class="label">Structure &amp; form — shell</figcaption></figure>
-      <figure class="reveal"><img src="assets/img/flat-hoodie.jpg" alt="Technical flat drawing of the hoodie" loading="lazy"><figcaption class="label">Hoodie, front / back</figcaption></figure>
-      <figure class="reveal"><img src="assets/img/stone-2.jpg" alt="" loading="lazy"><figcaption class="label">Palette: stone</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- PACKAGING -->
-  <section>
-    <div class="head grid">
-      <p class="label">(Unboxing)</p>
-      <h2>Every box ends the same way.</h2>
-    </div>
-    <div class="pack grid">
-      <figure class="p1 reveal"><img src="assets/img/box-open.jpg" alt="Open black ORU box printed with 'See you outside'" loading="lazy"></figure>
-      <div class="txt reveal">
-        <p class="label">Inside the lid</p>
-        <p class="big">For the light seekers, creatives, late bloomers, booty shakers, heart minded, curious souls, makers, in betweeners, wild, deep feelers, off key singers, long way home takers.</p>
-        <p class="small">Each piece arrives folded in paper inside a black keepsake box. Open it, and the floor says what we really mean.</p>
-      </div>
-      <figure class="p3 reveal"><img src="assets/img/box-tissue.jpg" alt="ORU box with folded piece in tissue" loading="lazy"></figure>
-      <figure class="p2 reveal"><img src="assets/img/box-dots.jpg" alt="Closed ORU box with dotted lid" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <!-- NEWSLETTER -->
-  <section class="letters grid" id="letters">
-    <p class="label">(Letters)</p>
-    <h3>Occasional letters from outside. New pieces, long walks, no spam.</h3>
-    <form id="letterform" novalidate>
-      <input type="email" name="email" placeholder="Your email" aria-label="Email address" required>
-      <button type="submit">Subscribe <i class="cur">→</i></button>
-    </form>
-    <p class="msg label" id="lettermsg"></p>
+    </div></div>
   </section>
 </main>
 
 <footer>
   <div class="grid">
     <div class="col c1"><img src="assets/img/oru-logo.png" alt="ORU"><p class="label">Crafted &amp; designed<br>@ [Israel]</p></div>
-    <div class="col c2"><a href="#shop">Shop</a><br><a href="#journal">Journal</a><br><a href="#about">About</a></div>
+    <div class="col c2"><a href="#shop">Shop</a><br><a href="#about">About</a></div>
     <div class="col c3"><a href="#">Instagram</a><br><a href="#">Shipping</a><br><a href="#">Contact</a></div>
     <div class="col c4"><p class="label">© 2026 ORU</p><p class="label">No. 001 · Unisex · One size</p></div>
   </div>
@@ -401,16 +275,12 @@ main,footer{position:relative;z-index:1}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// invisible grid: press G to reveal
+// invisible grid: press G to show it
 const gc=document.getElementById('gridcols');
 const ov=document.querySelector('.grid-overlay');
 function buildCols(){const n=getComputedStyle(document.documentElement).getPropertyValue('--cols').trim()||12;gc.innerHTML='<span></span>'.repeat(+n)}
 buildCols();addEventListener('resize',buildCols);
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='g'&&!/input|textarea/i.test(document.activeElement.tagName))ov.classList.toggle('on')});
-
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // bag
 let count=0;const bc=document.getElementById('bagcount'),toast=document.getElementById('toast');let tt;
@@ -420,51 +290,6 @@ document.querySelectorAll('.product').forEach(p=>{
 });
 document.getElementById('bag').addEventListener('click',()=>say(count?count+' item'+(count>1?'s':'')+' in your bag':'Your bag is empty'));
 
-// floating ticket dots: few, same size, slow random drift behind content
-{
-  const cv=document.getElementById('drift'),ctx=cv.getContext('2d'),shopEl=document.querySelector('.shop');
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,D=80,dots=[],last=0;
-  const rnd=(a,b)=>a+Math.random()*(b-a);
-  function size(){
-    const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-    cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
-    D=Math.max(52,Math.min(104,W*.068));
-    const n=Math.round(Math.max(4,Math.min(8,W*H/190000)));
-    while(dots.length<n)dots.push({x:rnd(0,W),y:rnd(0,H),a:rnd(0,Math.PI*2),s:rnd(7,15)});
-    dots.length=n;draw();
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);ctx.fillStyle='rgb(140,145,145)';
-    // keep the product area plain white: dots fade out before they reach it
-    const r=shopEl.getBoundingClientRect(),pad=24;
-    for(const d of dots){
-      const dx=Math.max(r.left-pad-d.x,0,d.x-r.right-pad),dy=Math.max(r.top-pad-d.y,0,d.y-r.bottom-pad);
-      const f=Math.min(1,Math.max(0,(Math.hypot(dx,dy)-D/2)/(D*.8)));
-      if(!f)continue;
-      ctx.globalAlpha=.15*f;ctx.beginPath();ctx.arc(d.x,d.y,D/2,0,Math.PI*2);ctx.fill();
-    }
-    ctx.globalAlpha=1;
-  }
-  function step(t){
-    const dt=Math.min(.05,(t-(last||t))/1000);last=t;const m=D;
-    for(const d of dots){
-      d.a+=rnd(-.5,.5)*dt*1.6;
-      d.x+=Math.cos(d.a)*d.s*dt;d.y+=Math.sin(d.a)*d.s*dt;
-      if(d.x<-m)d.x=W+m;if(d.x>W+m)d.x=-m;if(d.y<-m)d.y=H+m;if(d.y>H+m)d.y=-m;
-    }
-    draw();requestAnimationFrame(step);
-  }
-  size();addEventListener('resize',size);
-  if(!still)requestAnimationFrame(step);else addEventListener('scroll',draw,{passive:true});
-}
-
-// letters
-document.getElementById('letterform').addEventListener('submit',e=>{
-  e.preventDefault();const i=e.target.email,m=document.getElementById('lettermsg');
-  if(!i.value||!i.checkValidity()){m.textContent='Please enter a valid email';return}
-  m.textContent='Thank you. See you outside.';i.value='';
-});
 </script>
 </body>
 </html>
