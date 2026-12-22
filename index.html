@@ -103,7 +103,13 @@ nav a:hover::after{right:0}
 .b-stone{grid-area:11/6/13/7}
 .b-hand{grid-area:16/1/18/2}
 .b-roots{grid-area:16/4/20/7}
-.b-facts{grid-area:18/1/20/4;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--gap);padding-right:var(--gap);font-size:13px}
+.b-boxdots{grid-area:20/1/23/3}
+.b-boxtext{grid-area:20/3/23/7;align-self:end;padding:var(--gap) 0 var(--gap) var(--gap)}
+.b-boxtext h3{margin-top:14px;font-size:clamp(26px,3.1vw,54px);line-height:1;letter-spacing:-.035em}
+.b-boxtext p:last-child{margin-top:18px;max-width:46ch;font-size:15px;line-height:1.5}
+.b-boxopen{grid-area:23/3/29/7}
+.b-boxtissue{grid-area:29/1/32/3}
+.b-facts{grid-area:29/3/32/7;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--gap);padding-left:var(--gap);font-size:13px}
 .b-facts div{border-top:1px solid var(--line);padding-top:8px}
 
 /* ---------- footer ---------- */
@@ -156,7 +162,11 @@ footer .col a:hover{color:var(--grey)}
   .b-moss{grid-area:19/1/24/5}
   .b-hoodie{grid-area:15/3/19/7}
   .b-roots{grid-area:24/1/28/7}
-  .b-facts{grid-area:28/1/29/7;padding:32px 0 0}
+  .b-boxtext{grid-area:28/1/29/7;padding:40px 0 28px}
+  .b-boxdots{grid-area:29/1/32/5}
+  .b-boxopen{grid-area:32/3/35/7}
+  .b-boxtissue{grid-area:35/1/38/5}
+  .b-facts{grid-area:38/1/39/7;padding:32px 0 0}
   .board .flat figcaption{left:0}
   footer .c2{grid-column:1/4}footer .c3{grid-column:4/7}
   footer .c4{grid-column:1/7;text-align:left;margin-top:20px}
@@ -246,6 +256,10 @@ footer .col a:hover{color:var(--grey)}
       <figure class="b-stone"><img src="assets/img/stone-2.jpg" alt="Volcanic stone on grey" loading="lazy"></figure>
       <figure class="b-hand"><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"></figure>
       <figure class="b-roots"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"></figure>
+      <figure class="b-boxdots"><img src="assets/img/box-dots.jpg" alt="Closed ORU box with a dotted lid" loading="lazy"></figure>
+      <div class="b-boxtext"><p class="label">(The box)</p><h3>Every box ends the same way.</h3><p>Each piece arrives folded in paper inside a black keepsake box. Open it, and the floor says what we really mean: see you outside.</p></div>
+      <figure class="b-boxopen"><img src="assets/img/box-open.jpg" alt="Open black ORU box with See you outside printed on the floor" loading="lazy"></figure>
+      <figure class="b-boxtissue"><img src="assets/img/box-tissue.jpg" alt="ORU box holding a piece folded in tissue" loading="lazy"></figure>
       <dl class="b-facts">
         <div><dt class="label">Origin</dt><dd>Crafted &amp; designed @ Israel</dd></div>
         <div><dt class="label">Fit</dt><dd>Unisex · One size</dd></div>
