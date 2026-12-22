@@ -46,28 +46,28 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 header .grid{align-items:center;height:96px}
 .logo{grid-column:1/3}
 .logo img{width:126px}
-nav{grid-column:4/9;display:flex;gap:clamp(16px,2.4vw,40px)}
+nav{grid-column:5/9;display:flex;gap:clamp(16px,2.4vw,40px)}
 nav a,.bag{font-size:13px;position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .35s ease}
 nav a:hover::after{right:0}
 .bag b{font-family:"Dots";font-weight:400;color:var(--grey);margin-left:4px}
 
 /* ---------- hero ---------- */
+.hero{padding-top:clamp(48px,8vw,120px)}
 .hero .meta{grid-column:1/4;align-self:end}
 .hero .meta p+p{margin-top:2px}
-.hero figure{grid-column:4/13}
-.hero figure img{height:max(460px,calc(100svh - 120px));object-fit:cover;object-position:50% 48%}
-.hero h1{grid-column:1/13;margin-top:clamp(28px,4vw,64px);font-size:clamp(44px,12.6vw,232px);line-height:.88;letter-spacing:-.045em;font-weight:600;white-space:nowrap}
+.hero figure{grid-column:5/11}
+.hero h1{grid-column:1/13;margin-top:clamp(40px,6vw,96px);font-size:clamp(44px,9.6vw,168px);line-height:.88;letter-spacing:-.045em;font-weight:600}
 .hero h1 .soft{color:var(--grey)}
+.hero .caption{grid-column:5/11;display:flex;justify-content:space-between;margin-top:10px}
 
 /* ---------- products ---------- */
-/* placed like the ticket icons: one up, two down / one up, one down */
-#shop{padding-top:clamp(40px,4vw,72px);scroll-margin-top:60px}
-.shop{row-gap:clamp(32px,4vw,64px);align-items:start;--step:clamp(90px,14vw,240px)}
+#shop{padding-top:clamp(72px,10vw,160px);scroll-margin-top:0}
+.shop{row-gap:clamp(48px,6vw,96px)}
 .product{grid-column:span 4;cursor:pointer}
 .product.wide{grid-column:span 6}
-.product.down{margin-top:var(--step)}
-.product .img{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1}
+.product.wide .img{aspect-ratio:1/1}
+.product .img{position:relative;background:#fff;overflow:hidden;aspect-ratio:4/5}
 .product .img img{position:absolute;inset:0;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .product .img img.alt{opacity:0}
 .product:hover .img img.main{transform:scale(1.03)}
@@ -135,10 +135,9 @@ footer .col a:hover{color:var(--grey)}
   .logo{grid-column:1/3}
   nav{grid-column:3/5;gap:16px}
   .hright{grid-column:5/7;gap:16px}.icons{gap:7px}.icons svg{height:13px}
-  .hero figure,.hero .meta,.hero h1{grid-column:1/7}
-  .hero .meta{order:2;margin-top:12px}.hero h1{order:3}
-  .product{grid-column:span 2}
-  .product.wide{grid-column:span 3}
+  .hero .meta{grid-column:1/7;order:2;margin-top:16px}
+  .hero figure,.hero .caption,.hero h1{grid-column:1/7}
+  .product{grid-column:span 2}.product.wide{grid-column:span 3}
   .b-text{grid-column:4/7;font-size:14px}
   footer .c1{grid-column:1/7;margin-bottom:28px}footer .c2{grid-column:1/3}footer .c3{grid-column:3/5}footer .c4{grid-column:5/7}
 }
@@ -146,14 +145,7 @@ footer .col a:hover{color:var(--grey)}
   header .grid{height:84px}
   nav{display:none}
   .hright{grid-column:3/7}
-  .hero figure img{height:max(420px,calc(100svh - 210px))}
-  /* products step left, right, left down the page */
-  .shop{row-gap:28px}
-  .product,.product.wide{grid-column:1/5}
-  .product.wide{grid-column:1/6}
-  .product:nth-child(even){grid-column:3/7}
-  .product.wide:nth-child(even){grid-column:2/7}
-  .product.down{margin-top:0}
+  .product,.product.wide{grid-column:1/7}
   .b-head{grid-area:1/1/2/7;padding:0 0 28px}
   .b-river{grid-area:2/1/6/5}
   .b-hand{grid-area:6/5/8/7}
@@ -204,13 +196,14 @@ footer .col a:hover{color:var(--grey)}
       <p class="label">Crafted &amp; designed @ [Israel]</p>
     </div>
     <figure><img src="assets/img/hero-pink-cap.jpg" alt="Model in the forest wearing the ORU camp cap in dusk pink and a pale rain shell"></figure>
+    <div class="caption"><span class="label">Fig. 01</span><span class="label">Camp cap — Dusk</span></div>
     <h1>See you <span class="soft">outside.</span></h1>
   </section>
 
   <!-- SHOP -->
   <section id="shop">
     <div class="shop grid">
-      <article class="product down has-alt" data-name="Camp Cap — Dusk">
+      <article class="product has-alt" data-name="Camp Cap — Dusk">
         <div class="img"><img class="main" src="assets/img/cap-pink.jpg" alt="ORU camp cap in dusk pink" loading="lazy"><img class="alt" src="assets/img/hero-pink-cap.jpg" alt="" loading="lazy"></div>
         <div class="info"><span class="num label">01</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Dusk</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
@@ -220,12 +213,12 @@ footer .col a:hover{color:var(--grey)}
         <div class="info"><span class="num label">02</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Stone</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
       </article>
-      <article class="product down" data-name="Camp Cap — Bone">
+      <article class="product" data-name="Camp Cap — Bone">
         <div class="img"><img class="main" src="assets/img/cap-cream.jpg" alt="ORU camp cap in bone" loading="lazy"></div>
         <div class="info"><span class="num label">03</span><span>Camp Cap</span><span class="price"><i class="cur">$</i>49</span><span class="color">Bone</span><button class="add">Add +</button></div>
         <div class="swatches"><i style="background:#c99a8e"></i><i style="background:#8c8f91"></i><i style="background:#e7e1d1"></i></div>
       </article>
-      <article class="product wide down" data-name="Hoodie — Washed Black">
+      <article class="product wide" data-name="Hoodie — Washed Black">
         <div class="img"><img class="main" src="assets/img/hoodie.jpg" alt="ORU hoodie in washed black" loading="lazy"></div>
         <div class="info"><span class="num label">04</span><span>Heavy Hoodie</span><span class="price"><i class="cur">$</i>115</span><span class="color">Washed Black</span><button class="add">Add +</button></div>
       </article>
