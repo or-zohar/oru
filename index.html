@@ -41,16 +41,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grid-overlay .grid{height:100%}
 .grid-overlay span{background:rgba(255,0,0,.05);border-inline:1px solid rgba(255,0,0,.12)}
 
-/* ---------- intro: 2s of silhouettes, swaps ease from .24s down to .055s, then a hard cut to the page ---------- */
+/* ---------- intro: 2s of silhouettes, hard cuts every .125s, then a hard cut to the page ---------- */
 .intro{position:fixed;inset:0;z-index:200;background:#fff;animation:intro-out 1ms step-end 2s forwards}
-.intro svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:calc(min(100svh,150vw)*var(--h)/100);width:auto;fill:#000;visibility:hidden;animation:intro-1 2s step-end}
-.intro svg:nth-child(2){animation-name:intro-2}
-.intro svg:nth-child(3){animation-name:intro-3}
-.intro svg:nth-child(4){animation-name:intro-4}
-@keyframes intro-1{0%,41.01%,68.69%,87.38%{visibility:visible}11.81%,48.98%,74.07%,91.02%,100%{visibility:hidden}}
-@keyframes intro-2{11.81%,48.98%,74.07%,91.02%{visibility:visible}0%,22.51%,56.21%,78.95%,94.31%,100%{visibility:hidden}}
-@keyframes intro-3{22.51%,56.21%,78.95%,94.31%{visibility:visible}0%,32.21%,62.75%,83.37%,97.29%,100%{visibility:hidden}}
-@keyframes intro-4{32.21%,62.75%,83.37%,97.29%{visibility:visible}0%,41.01%,68.69%,87.38%,100%{visibility:hidden}}
+.intro svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:calc(min(100svh,150vw)*var(--h)/100);width:auto;fill:#000;visibility:hidden;animation:intro-swap .5s step-end 4}
+.intro svg:nth-child(2){animation-delay:.125s}
+.intro svg:nth-child(3){animation-delay:.25s}
+.intro svg:nth-child(4){animation-delay:.375s}
+@keyframes intro-swap{0%{visibility:visible}25%,100%{visibility:hidden}}
 @keyframes intro-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 
