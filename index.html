@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORU website</title>
-<meta name="claude:search" content="A minimalist brand website for ORU, a unisex outdoor clothing label. A three-second intro flicks through black garment silhouettes on white. Visitors then see one large forest photo, browse a small shop of camp caps, a hoodie and a rain shell on white, and read about the brand beside photos and garment drawings. Clean white layout on a square grid with a dotted typeface, like a fashion lookbook or online store.">
+<meta name="claude:search" content="A minimalist brand website for ORU, a unisex outdoor clothing label. A two-second intro flicks through black garment silhouettes on white. Visitors then see one large forest photo, browse a small shop of camp caps, a hoodie and a rain shell on white, and read about the brand beside photos and garment drawings. Clean white layout on a square grid with a dotted typeface, like a fashion lookbook or online store.">
 <meta name="description" content="ORU. Crafted & designed in Israel. Unisex, one size. See you outside.">
 <link rel="icon" href="assets/img/oru-logo.png">
 <style>
@@ -41,15 +41,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grid-overlay .grid{height:100%}
 .grid-overlay span{background:rgba(255,0,0,.05);border-inline:1px solid rgba(255,0,0,.12)}
 
-/* ---------- intro: 3s of silhouettes, hard cuts every .2s ---------- */
-.intro{position:fixed;inset:0;z-index:200;background:#fff;animation:intro-out .2s linear 3s forwards}
-.intro svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:calc(min(100svh,150vw)*var(--h)/100);width:auto;fill:#000;visibility:hidden;animation:intro-swap .8s step-end infinite}
-.intro svg:nth-child(2){animation-delay:.2s}
-.intro svg:nth-child(3){animation-delay:.4s}
-.intro svg:nth-child(4){animation-delay:.6s}
+/* ---------- intro: 2s of silhouettes, hard cuts every .125s, then a hard cut to the page ---------- */
+.intro{position:fixed;inset:0;z-index:200;background:#fff;animation:intro-out 1ms step-end 2s forwards}
+.intro svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:calc(min(100svh,150vw)*var(--h)/100);width:auto;fill:#000;visibility:hidden;animation:intro-swap .5s step-end 4}
+.intro svg:nth-child(2){animation-delay:.125s}
+.intro svg:nth-child(3){animation-delay:.25s}
+.intro svg:nth-child(4){animation-delay:.375s}
 @keyframes intro-swap{0%{visibility:visible}25%,100%{visibility:hidden}}
 @keyframes intro-out{to{opacity:0;visibility:hidden}}
-html.intro-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 
 /* ---------- header ---------- */
@@ -189,11 +188,15 @@ footer .col a:hover{color:var(--grey)}
   <svg viewBox="0 0 838 1000" style="--h:52.7"><path d="M436 1000C422 999 402 996 395 995C371 990 352 979 340 962C327 946 323 943 313 946C307 948 305 948 301 944C297 940 294 933 293 925C292 915 291 913 281 904C260 884 254 876 246 852C243 846 240 835 237 829C231 813 223 791 220 779C216 767 201 720 197 707C193 695 193 690 196 672C197 665 198 653 199 646C201 616 205 584 208 570C211 555 209 553 192 558C176 562 175 562 169 568C162 574 160 576 154 577C145 579 135 574 121 562C115 556 106 549 98 543C87 535 69 515 32 471C22 459 17 454 14 451C5 445 1 439 1 432C0 424 3 420 14 415C20 411 25 407 28 401C33 391 42 377 47 369C50 365 55 355 59 349C63 342 71 330 76 322C81 314 88 302 92 295C96 288 102 279 106 274C109 269 113 262 114 259C118 251 121 246 131 234C135 228 142 219 147 213C158 199 162 193 174 178C180 171 187 162 191 158C198 148 210 136 214 134C221 131 227 132 246 141C259 148 264 150 274 153C291 158 294 165 293 203C293 225 293 227 296 230C299 232 306 230 316 224C325 217 327 214 329 195C330 189 332 181 333 176C335 165 335 159 334 150C327 117 331 93 349 63C361 44 367 36 381 28C385 26 391 22 394 19C402 14 404 13 421 7C440 1 447 -0 465 1C495 4 518 12 541 29C556 41 568 60 576 86C588 128 588 127 588 137C588 141 589 149 589 154C590 158 591 164 591 166C591 173 587 188 584 196C579 208 580 210 593 215C627 226 651 237 684 253C707 264 709 266 717 274C720 277 729 284 735 289C761 309 780 329 795 348C802 358 812 378 820 400C823 406 827 416 829 422C840 446 841 460 834 489C833 494 830 504 828 512C825 528 822 537 817 548C815 553 812 561 811 565C807 577 804 583 799 594C796 600 793 607 792 609C783 632 773 650 762 665C753 676 753 677 751 691C751 695 749 704 748 709C746 721 744 734 742 744C741 748 739 760 737 770C736 780 733 792 732 797C730 810 726 830 724 837C723 844 699 892 695 899C690 905 682 912 670 919C665 922 663 924 661 927C654 936 651 936 641 930C635 926 632 925 625 926C622 926 618 927 615 927C603 927 601 930 605 941C614 961 605 975 578 984C551 993 524 998 495 1000C484 1001 444 1001 436 1000Z"/></svg>
 </div>
 <script>
-// hold the page still while the intro plays; click to skip
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const r=document.documentElement,i=document.querySelector('.intro'),end=()=>{r.classList.remove('intro-on');i.remove()};
-  r.classList.add('intro-on');i.addEventListener('click',end);
-  i.addEventListener('animationend',e=>{if(e.target===i)end()});setTimeout(end,4000);
+// hold the page still while the intro plays (no overflow lock, so nothing shifts at the cut); click to skip
+{
+  const i=document.querySelector('.intro'),end=()=>i.remove(),hold=e=>e.preventDefault();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)end();
+  else{
+    i.addEventListener('wheel',hold,{passive:false});i.addEventListener('touchmove',hold,{passive:false});
+    i.addEventListener('click',end);
+    i.addEventListener('animationend',e=>{if(e.target===i)end()});setTimeout(end,3000);
+  }
 }
 </script>
 
@@ -227,7 +230,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
       <p class="label">One size · 20 26</p>
       <p class="label">Crafted &amp; designed @ [Israel]</p>
     </div>
-    <figure><img src="assets/img/hero-pink-cap.jpg" alt="Model in the forest wearing the ORU camp cap in dusk pink and a pale rain shell"></figure>
+    <figure><img fetchpriority="high" decoding="sync" src="assets/img/hero-pink-cap.jpg" alt="Model in the forest wearing the ORU camp cap in dusk pink and a pale rain shell"></figure>
     <div class="caption"><span class="label">Fig. 01</span><span class="label">Camp cap — Dusk</span></div>
     <h1>See you <span class="soft">outside.</span></h1>
   </section>
