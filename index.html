@@ -83,33 +83,30 @@ nav a:hover::after{right:0}
 .swatches{display:flex;gap:6px;margin-top:10px;padding-left:calc(2ch + 14px)}
 .swatches i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
 
-/* ---------- about: a board of squares, corners touching ---------- */
+/* ---------- about: photos in their own ratios, corners touching. rows are quarter cells ---------- */
 #about{padding:var(--space) var(--margin) 0;scroll-margin-top:0}
 .boardwrap{container-type:inline-size}
-.board{--cell:calc(100cqw/6);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(var(--row,calc(var(--cell)/2)),auto)}
+.board{--cell:calc(100cqw/6);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(var(--row,calc(var(--cell)/4)),auto)}
 .board figure{position:relative;min-height:0}
 .board figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .board .flat img{object-fit:contain;padding:9%}
 .board .flat figcaption{position:absolute;left:var(--gap);bottom:0}
-.b-head{grid-area:1/4/3/7;padding-left:var(--gap)}
+.b-head{grid-area:1/4/5/7;padding-left:var(--gap)}
 .b-head h2{margin-top:14px;font-size:clamp(28px,3.9vw,68px);line-height:.98;letter-spacing:-.04em}
-.b-text{grid-area:3/4/7/6;padding:0 0 var(--gap) var(--gap);align-self:end;font-size:15px;line-height:1.5}
+.b-text{grid-area:5/4/16/6;padding:0 0 var(--gap) var(--gap);align-self:end;font-size:15px;line-height:1.5}
 .b-text p+p{margin-top:1.1em}
-.b-river{grid-area:1/1/7/4}
-.b-jacket{grid-area:7/2/11/4}
-.b-leaf{grid-area:7/4/11/6}
-.b-moss{grid-area:11/2/16/4}
-.b-hoodie{grid-area:11/4/16/6}
-.b-stone{grid-area:11/6/13/7}
-.b-hand{grid-area:16/1/18/2}
-.b-roots{grid-area:16/4/20/7}
-.b-boxdots{grid-area:20/1/23/3}
-.b-boxtext{grid-area:20/3/23/7;align-self:end;padding:var(--gap) 0 var(--gap) var(--gap)}
-.b-boxtext h3{margin-top:14px;font-size:clamp(26px,3.1vw,54px);line-height:1;letter-spacing:-.035em}
-.b-boxtext p:last-child{margin-top:18px;max-width:46ch;font-size:15px;line-height:1.5}
-.b-boxopen{grid-area:23/3/29/7}
-.b-boxtissue{grid-area:29/1/32/3}
-.b-facts{grid-area:29/3/32/7;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--gap);padding-left:var(--gap);font-size:13px}
+.b-river{grid-area:1/1/16/4}
+.b-jacket{grid-area:16/2/26/4}
+.b-leaf{grid-area:16/4/26/6}
+.b-moss{grid-area:26/2/36/4}
+.b-hoodie{grid-area:26/4/36/6}
+.b-stone{grid-area:26/6/31/7}
+.b-hand{grid-area:36/1/41/2}
+.b-roots{grid-area:36/4/44/7}
+.b-boxdots{grid-area:50/1/53/2}
+.b-boxopen{grid-area:44/2/50/4}
+.b-boxtissue{grid-area:50/4/53/5}
+.b-facts{grid-area:50/5/53/7;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--gap);padding-left:var(--gap);font-size:13px}
 .b-facts div{border-top:1px solid var(--line);padding-top:8px}
 
 /* ---------- footer ---------- */
@@ -144,6 +141,7 @@ footer .col a:hover{color:var(--grey)}
   .hero figure,.hero .caption,.hero h1{grid-column:1/7}
   .product{grid-column:span 2}.product.wide{grid-column:span 3}
   .b-text{grid-column:4/7;font-size:14px}
+  .b-facts{grid-area:44/4/50/7}
   footer .c1{grid-column:1/7;margin-bottom:28px}footer .c2{grid-column:1/3}footer .c3{grid-column:3/5}footer .c4{grid-column:5/7}
 }
 @media (max-width:640px){
@@ -151,22 +149,21 @@ footer .col a:hover{color:var(--grey)}
   nav{display:none}
   .hright{grid-column:3/7}
   .product,.product.wide{grid-column:1/7}
-  .board{--row:var(--cell)}
+  .board{--row:calc(var(--cell)/2)}
   .b-head{grid-area:1/1/2/7;padding:0 0 28px}
-  .b-river{grid-area:2/1/6/5}
-  .b-hand{grid-area:6/5/8/7}
-  .b-jacket{grid-area:6/1/10/5}
-  .b-text{grid-area:10/1/11/7;padding:32px 0 40px;font-size:15px}
-  .b-leaf{grid-area:11/3/15/7}
-  .b-stone{grid-area:15/1/17/3}
-  .b-moss{grid-area:19/1/24/5}
-  .b-hoodie{grid-area:15/3/19/7}
-  .b-roots{grid-area:24/1/28/7}
-  .b-boxtext{grid-area:28/1/29/7;padding:40px 0 28px}
-  .b-boxdots{grid-area:29/1/32/5}
-  .b-boxopen{grid-area:32/3/35/7}
-  .b-boxtissue{grid-area:35/1/38/5}
-  .b-facts{grid-area:38/1/39/7;padding:32px 0 0}
+  .b-river{grid-area:2/1/12/5}
+  .b-hand{grid-area:12/5/17/7}
+  .b-jacket{grid-area:12/1/21/5}
+  .b-text{grid-area:21/1/22/7;padding:32px 0 40px;font-size:15px}
+  .b-leaf{grid-area:22/3/32/7}
+  .b-stone{grid-area:32/1/37/3}
+  .b-moss{grid-area:41/1/51/5}
+  .b-hoodie{grid-area:32/3/41/7}
+  .b-roots{grid-area:51/1/59/7}
+  .b-boxdots{grid-area:65/1/68/3}
+  .b-boxopen{grid-area:59/3/65/7}
+  .b-boxtissue{grid-area:65/5/68/7}
+  .b-facts{grid-area:68/1/69/7;padding:32px 0 0}
   .board .flat figcaption{left:0}
   footer .c2{grid-column:1/4}footer .c3{grid-column:4/7}
   footer .c4{grid-column:1/7;text-align:left;margin-top:20px}
@@ -257,7 +254,6 @@ footer .col a:hover{color:var(--grey)}
       <figure class="b-hand"><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"></figure>
       <figure class="b-roots"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"></figure>
       <figure class="b-boxdots"><img src="assets/img/box-dots.jpg" alt="Closed ORU box with a dotted lid" loading="lazy"></figure>
-      <div class="b-boxtext"><p class="label">(The box)</p><h3>Every box ends the same way.</h3><p>Each piece arrives folded in paper inside a black keepsake box. Open it, and the floor says what we really mean: see you outside.</p></div>
       <figure class="b-boxopen"><img src="assets/img/box-open.jpg" alt="Open black ORU box with See you outside printed on the floor" loading="lazy"></figure>
       <figure class="b-boxtissue"><img src="assets/img/box-tissue.jpg" alt="ORU box holding a piece folded in tissue" loading="lazy"></figure>
       <dl class="b-facts">
