@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORU website</title>
-<meta name="claude:search" content="A brand website for ORU, a unisex outdoor clothing label. Grainy black-and-white photos cut between positions on a numbered dot grid. Below are a giant type index, a small shop of caps, a hoodie and a rain shell, the brand story and a photo grid. Pale grey, heavy sans and a dotted typeface, like a moving poster.">
+<meta name="claude:search" content="A brand website for ORU, a unisex outdoor clothing label. Grainy black-and-white photos fade into each other on a dot grid. Below are a small shop of caps, a hoodie and a rain shell, the brand story and a photo grid. Pale grey, heavy sans and a dotted typeface, like a moving poster.">
 <meta name="description" content="ORU. Crafted & designed in Israel. Unisex, one size. See you outside.">
 <link rel="icon" href="assets/img/oru-logo.png">
 <link rel="preload" as="image" href="assets/img/bw/grey-cap-river.jpg">
@@ -19,12 +19,10 @@
   --gap:clamp(10px,1.4vw,22px);
   --m:clamp(16px,2.3vw,36px);
   --step:calc((100% - 2*var(--m) + var(--gap))/4);   /* one of the four main columns */
-  --d1:calc(var(--m) + var(--step) - 40px);          /* the numbered dots sit near each column's end */
+  --d1:calc(var(--m) + var(--step) - 40px);          /* the dots sit near each column's end */
   --d2:calc(var(--m) + 2*var(--step) - 40px);
   --d3:calc(var(--m) + 3*var(--step) - 40px);
   --d4:calc(var(--m) + 4*var(--step) - 40px);
-  --c2:calc(var(--m) + var(--step));
-  --c3:calc(var(--m) + 2*var(--step));
   --space:clamp(88px,11vw,180px);
   --head:clamp(68px,6vw,88px);
 }
@@ -37,14 +35,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--m)}
 .dt{font-family:"Dots",monospace;font-weight:400;font-size:clamp(13px,1.12vw,17px);line-height:1.2;letter-spacing:.01em}
-.big{font-size:clamp(40px,min(8.3vw,11.2svh),150px);line-height:.93;letter-spacing:-.045em}
 /* a digit knocked out of a black disc */
 .n{display:inline-grid;place-items:center;width:var(--s,34px);height:var(--s,34px);border-radius:50%;background:var(--ink);color:var(--paper);font:400 calc(var(--s,34px)*.56)/1 "Dots",monospace;letter-spacing:0;flex:none}
 
 /* film grain, stronger on photos */
-.grain{position:fixed;inset:0;z-index:90;pointer-events:none;background:url(assets/img/grain.png) 0 0/220px;opacity:.13}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;background:url(assets/img/grain.png) 0 0/220px;opacity:.07}
 .ph{position:relative;overflow:hidden;background:var(--ink)}
-.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/img/grain.png) 0 0/165px;opacity:.3}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/img/grain.png) 0 0/165px;opacity:.2}
 
 /* press G to see the grid */
 .grid-overlay{position:fixed;inset:0;pointer-events:none;z-index:100;visibility:hidden}
@@ -56,52 +53,27 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .strip{color:#fff;mix-blend-mode:difference;align-items:center;height:var(--head)}
 .strip .y{display:flex;gap:2px;--s:clamp(20px,2.5vw,38px)}
 .strip .n{background:#fff;color:#000}
-.strip .s1{grid-column:1/4}
-.strip .y{grid-column:4/7}
-.strip .s3{grid-column:7/10}
-.strip .s4{grid-column:10/13;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.strip .logo{margin-left:auto}
+.strip .y{grid-column:1/4}
+.strip nav{grid-column:4/7;display:flex;gap:clamp(14px,1.8vw,30px)}
+.strip .bag{grid-column:7/10;justify-self:start;white-space:nowrap}
+.strip .logo{grid-column:10/13;justify-self:end}
 .strip .logo img{width:clamp(84px,9vw,136px);filter:invert(1)}
 header{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50}
-header nav a{display:block;width:max-content}
-header nav a::before{content:"→ "}
-header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:3px}
-.bag{display:block;text-align:left;white-space:nowrap}
-.icons{display:flex;align-items:center;gap:8px;height:1.2em;margin-bottom:1px}
-.icons svg{display:block;height:13px;width:auto;fill:currentColor}
+header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4px}
+.icons{display:flex;align-items:center;gap:9px}
+.icons svg{display:block;height:15px;width:auto;fill:currentColor}
 .icons svg[fill=none]{fill:none}
 
 /* ---------- opening stage ---------- */
 .stage{position:relative;height:100svh;min-height:560px;overflow:clip;isolation:isolate;background:var(--paper)}
-.stage .mid{position:absolute;inset:47% 0 auto;z-index:3}
 .lattice{position:absolute;inset:0;z-index:2;mix-blend-mode:difference}
-.lattice i{position:absolute;width:15px;height:15px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;color:#000;font:400 9px/15px "Dots",monospace;text-align:center}
-.slide{position:absolute;visibility:hidden}
-.slide.on{visibility:visible}
-.slide img{height:100%;object-fit:cover}
-/* positions, each pinned to the dots */
-.p-a{left:var(--d2);right:0;top:24.9%;height:66.95%}
-.p-b{left:var(--d3);right:0;top:58.35%;height:33.5%}
-.p-c{left:var(--c2);top:24.9%;height:66.95%;aspect-ratio:3/4}
-.p-d{left:var(--c2);top:calc(var(--head) + 4px);height:41%;aspect-ratio:1.76}
-.p-f{left:var(--d1);top:24.9%;height:66.95%;aspect-ratio:1}
-.p-g{left:var(--d1);top:24.9%;width:calc(3*var(--step));display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.p-e{left:var(--d1);right:0;top:28.6%;display:flex;overflow:hidden}
-.p-e .ph{flex:none;width:calc((100vw - 2*var(--m) + var(--gap))/4 - 24px);margin-right:24px;aspect-ratio:1.5}
-.tile{display:block;width:100%;aspect-ratio:1;background:var(--ink)}
+.lattice i{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff}
+/* one large photo from the first dot column to the edge, first dot row to the last. each photo fades in over the previous one */
+.frame{position:absolute;left:var(--d1);right:0;top:8.15%;height:83.7%}
+.frame img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:var(--w);opacity:0;transition:opacity 0s 1.4s}
+.frame img.on{opacity:1;z-index:1;transition:opacity 1.4s ease-in-out}
+.frame::after{z-index:2}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.playbtn{position:absolute;left:var(--m);top:24.9%;z-index:4;color:#fff;mix-blend-mode:difference;padding:10px 10px 10px 0;margin-top:-10px}
-
-/* ---------- index ---------- */
-.index{padding-top:var(--space);position:relative}
-.index ul{grid-column:1/13;list-style:none;position:relative;z-index:1}
-.index li{width:max-content;max-width:100%}
-.index a{display:block;color:#fff;mix-blend-mode:normal}
-.index ul{mix-blend-mode:difference}
-.index .view{position:absolute;right:0;top:var(--space);bottom:0;left:0}
-.index .view .slide{height:56%}
-.index .view img{width:auto;height:100%}
-.v1{right:var(--m);top:0}.v2{right:calc(var(--m) + 14%);top:22%}.v3{right:0;bottom:0}.v4{right:calc(var(--m) + 22%);top:8%}
 
 /* ---------- shop ---------- */
 #shop{padding-top:var(--space);scroll-margin-top:-40px}
@@ -114,56 +86,41 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:3p
 .product .main{mix-blend-mode:multiply}
 .product .alt{visibility:hidden}
 @media (hover:hover){.product.has-alt .img:hover .alt{visibility:visible}}
-.product .info{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;border-top:1.5px solid var(--ink);padding-top:12px}
-.product .n{grid-row:span 2;--s:42px;align-self:start}
-.product h3{font-size:clamp(21px,2.3vw,40px);line-height:1;letter-spacing:-.04em}
-.product .price{font-size:clamp(21px,2.3vw,40px);line-height:1;letter-spacing:-.03em}
+.product .info{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline}
+.product h3,.product .price{font-size:clamp(18px,1.6vw,27px);line-height:1.1;letter-spacing:-.03em}
+.product .price{justify-self:end}
 .product .add{justify-self:end;padding:8px 0 8px 14px;margin:-4px 0}
 .product .add:hover{text-decoration:underline;text-underline-offset:3px}
-.sw{display:inline-flex;gap:5px;margin-left:10px;vertical-align:-1px}
-.sw i{width:11px;height:11px;border-radius:50%}
 
-/* ---------- running rows ---------- */
-.rows{margin-top:var(--space);border-bottom:1.5px solid var(--ink);overflow:clip}
-.row{position:relative;border-top:1.5px solid var(--ink);padding:8px 0 14px;overflow:clip}
-.row .run{white-space:pre;width:max-content}
-.row .say{display:block;width:max-content;font-size:clamp(32px,6.4vw,116px);font-weight:600;line-height:.94;letter-spacing:-.045em;margin-top:10px;padding-left:var(--m)}
-.row .mark{position:absolute;right:var(--m);bottom:clamp(14px,2vw,30px);width:clamp(66px,11vw,190px);background:var(--paper);box-shadow:0 0 0 8px var(--paper)}
+#about{scroll-margin-top:-60px}
 
-/* ---------- three forms ---------- */
-#about{scroll-margin-top:0}
-.forms{padding-top:var(--space)}
-.forms .lead{grid-column:4/12;font-size:clamp(24px,3.3vw,58px);line-height:1.04;letter-spacing:-.04em}
-.forms .tag{grid-column:1/4}
-
-/* ---------- photo grid: photos in their own ratios, corners touching. rows are quarter cells ---------- */
-.photos{padding:var(--space) var(--m) 0}
-.boardwrap{container-type:inline-size}
-.board{--cell:calc(100cqw/6);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(var(--row,calc(var(--cell)/4)),auto)}
-.board figure{position:relative;min-height:0}
-.board figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.board .flat img{object-fit:contain;padding:9%;mix-blend-mode:multiply}
-.b-head{grid-area:1/4/5/7;padding-left:var(--gap)}
-.b-head h2{font:400 clamp(38px,6.4vw,112px)/1 "Dots",monospace;letter-spacing:-.02em;white-space:nowrap}
-.b-text{grid-area:5/4/16/6;padding:0 0 var(--gap) var(--gap);align-self:end;font-size:clamp(15px,1.25vw,20px);line-height:1.32;letter-spacing:-.015em}
-.b-text p+p{margin-top:1em}
-.b-river{grid-area:1/1/16/4}
-.b-jacket{grid-area:16/2/26/4}
-.b-leaf{grid-area:16/4/26/6}
-.b-moss{grid-area:26/2/36/4}
-.b-hoodie{grid-area:36/2/52/4}
-.b-stone{grid-area:26/6/31/7}
-.b-hand{grid-area:36/1/41/2}
-.b-field{grid-area:36/4/52/7}
-.b-roots{grid-area:52/1/60/4}
-.b-boxdots{grid-area:66/6/69/7}
-.b-boxopen{grid-area:60/4/66/6}
-.b-facts{grid-area:66/4/69/6;align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:14px var(--gap);padding:0 var(--gap)}
-.b-facts div{border-top:1.5px solid var(--ink);padding-top:6px;line-height:1.2}
+/* ---------- photo grid: the page's four columns. one large photo beside a cluster, then mirrored ---------- */
+.photos{padding:var(--space) var(--m) 0;display:grid;gap:var(--gap)}
+.phead{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start;margin-bottom:clamp(28px,4vw,72px)}
+.phead h2{font-size:clamp(34px,4.5vw,84px);font-weight:600;line-height:.95;letter-spacing:-.045em}
+.phead p{font-size:clamp(15px,1.4vw,23px);line-height:1.28;letter-spacing:-.02em}
+.phead p+p{margin-top:1em}
+.block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.photos figure{position:relative;min-width:0;min-height:0}
+.photos figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photos .flat img{object-fit:contain;padding:5%;mix-blend-mode:multiply}
+.large{aspect-ratio:.8}
+.flip .large{aspect-ratio:.768}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,443fr) minmax(0,407fr);gap:var(--gap)}
+.flip .quad{grid-template-rows:minmax(0,421fr) minmax(0,457fr)}
+.two{grid-column:span 2}
+.last{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:end}
+.open{grid-column:span 2;aspect-ratio:4/3}
+.lid{aspect-ratio:1200/670}
+/* black and white sits on top of the colour photo and fades away on hover */
+.photos .bw{transition:opacity .7s ease}
+.photos .ph::after{transition:opacity .7s ease}
+.photos .ph:hover .bw{opacity:0}
+.photos .ph:hover::after{opacity:.12}
 
 /* ---------- footer: dot-matrix mark ---------- */
 footer{margin-top:var(--space);background:var(--ink);color:var(--paper);padding-top:clamp(20px,2.3vw,36px)}
-footer .dt{grid-column:span 3}
+footer .grid>*{grid-column:span 3}
 footer .dt:last-child{text-align:right}
 footer a:hover{text-decoration:underline;text-underline-offset:3px}
 #matrix{display:block;width:calc(100% - 2*var(--m));margin:clamp(24px,3vw,48px) var(--m) 0;touch-action:pan-y}
@@ -176,150 +133,51 @@ footer .end{height:var(--m)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ---------- responsive ---------- */
-@media (max-width:900px){
-  .product{grid-column:span 4}
-  .product .info{grid-template-columns:auto 1fr}
-  .product .price{grid-column:2;grid-row:3}
-  .product .add{grid-column:2;justify-self:start;padding-left:0}
-  .product.wide .info{grid-template-columns:auto 1fr auto}
-  .product.wide .price{grid-column:3;grid-row:1}.product.wide .add{grid-column:3;justify-self:end}
-  .b-text{grid-column:4/7;font-size:14px}
-  .b-facts{grid-area:60/1/66/4;padding-left:0;padding-right:var(--gap)}
-  .forms .tag{grid-column:1/13;margin-bottom:20px}.forms .lead{grid-column:1/13}
-}
 @media (max-width:640px){
   :root{--d1:20%;--d2:45.2%;--d3:70.4%;--d4:95.6%;--head:64px}
   .strip{display:flex;justify-content:space-between;gap:10px}
-  header .s1{display:none}
-  .strip .s4{gap:12px}
-  .icons{gap:5px}.icons svg{height:10px}
-  .strip .logo{margin:0}
-  .stage .mid .dt{font-size:11px;white-space:nowrap}.stage .mid .s3{display:none}
-  .playbtn{top:79%}
-  .lattice i{width:13px;height:13px;margin:-6px 0 0 -6px;font-size:8px;line-height:13px}
-  /* the video's own framing */
-  .p-a{left:20%;height:41%}
-  .p-b{left:45.2%;top:58.3%;height:29%}
-  .p-c{left:12.6%;width:64%;height:auto}
-  .p-d{left:var(--m);right:var(--m);height:auto}
-  .p-f{left:20%;right:var(--m);height:auto}
-  .p-g{left:20%;right:var(--m);width:auto}
-  .p-e .ph{width:30vw;margin-right:14px}
-  .big{font-size:13.6vw}
-  .index .view{display:none}
-  .index ul{mix-blend-mode:normal}.index a{color:var(--ink)}
+  .strip nav{gap:12px}
+  .lattice i{width:11px;height:11px;margin:-5px 0 0 -5px}
+  .frame img{object-position:var(--t)}
   .product,.product.wide{grid-column:1/13}
-  .product .info{grid-template-columns:auto 1fr auto}
-  .product .price{grid-column:3;grid-row:1}.product .add{grid-column:3;justify-self:end}
-  .product h3,.product .price{font-size:27px}
-  .row .say{font-size:9.6vw}
-  .row .mark{bottom:auto;top:34px}
-  .board{--row:calc(var(--cell)/2)}
-  .b-head{grid-area:1/1/2/7;padding:0 0 28px}
-  .b-head h2{font-size:14.5vw}
-  .b-river{grid-area:2/1/12/5}
-  .b-hand{grid-area:12/5/17/7}
-  .b-jacket{grid-area:12/1/21/5}
-  .b-text{grid-area:21/1/22/7;padding:32px 0 40px;font-size:17px}
-  .b-leaf{grid-area:38/3/48/7}
-  .b-stone{grid-area:48/1/53/3}
-  .b-moss{grid-area:57/1/67/5}
-  .b-hoodie{grid-area:48/3/57/7}
-  .b-field{grid-area:22/1/38/7}
-  .b-roots{grid-area:67/1/75/7}
-  .b-boxdots{grid-area:81/5/84/7}
-  .b-boxopen{grid-area:75/3/81/7}
-  .b-facts{grid-area:84/1/85/7;padding:32px 0 0}
-  footer .dt{grid-column:span 6;margin-bottom:22px}
-  footer .dt:nth-child(even){text-align:right}
+  .product h3,.product .price{font-size:21px}
+  .phead{grid-template-columns:1fr;gap:28px}
+  .phead h2{font-size:9.4vw}.phead p{font-size:17px}
+  .block{grid-template-columns:1fr}
+  .quad{aspect-ratio:.787}.flip .quad{aspect-ratio:.764}
+  .flip .large{order:-1}
+  .last{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  footer .grid>*{grid-column:span 6;margin-bottom:22px}
+  footer .grid>:nth-child(even){text-align:right}
 }
 </style>
 </head>
 <body>
-<!-- the three forms of the mark, on an 8 x 8 unit tile -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="fO"><circle cx="4" cy="4" r="3"/></clipPath>
-  <clipPath id="fR"><circle cx="4" cy="2" r="1"/><path d="M8 3.83H6.17a.17.17 0 0 0 0 .34H8Z"/><circle cx="5" cy="8" r="2"/></clipPath>
-  <clipPath id="fU"><path d="M.67 0H6V4A2.665 2.665 0 0 1 .67 4Z"/></clipPath>
-  <symbol id="tO" viewBox="0 0 8 8"><image href="assets/img/bw/mountain.jpg" x=".6" y=".95" width="6.8" height="6.3" preserveAspectRatio="xMidYMid slice" clip-path="url(#fO)"/></symbol>
-  <symbol id="tR" viewBox="0 0 8 8"><image href="assets/img/bw/roots-forest.jpg" width="8" height="8" preserveAspectRatio="xMidYMid slice" clip-path="url(#fR)"/></symbol>
-  <symbol id="tU" viewBox="0 0 8 8"><image href="assets/img/bw/stone.jpg" x="-.35" width="7.4" height="8" preserveAspectRatio="xMidYMid slice" clip-path="url(#fU)"/></symbol>
-</defs></svg>
-
 <div class="grid-overlay" aria-hidden="true"><div class="grid" id="gridcols"></div></div>
 
 <header class="strip grid">
-  <p class="s1 dt">ORU: No. 001<br>Crafted &amp; designed</p>
   <div class="y" aria-label="2026"><span class="n">2</span><span class="n">0</span><span class="n">2</span><span class="n">6</span></div>
-  <nav class="s3 dt"><a href="#shop">Shop</a><a href="#about">About</a></nav>
-  <div class="s4">
-    <div class="dt">
-      <span class="icons" aria-hidden="true">
-        <svg viewBox="0 0 3 2"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/></svg>
-        <svg viewBox="0 0 2 2"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/></svg>
-        <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="10" cy="4.4" rx="8.8" ry="3.3"/><ellipse cx="10" cy="12" rx="8.8" ry="3.3"/><ellipse cx="10" cy="19.6" rx="8.8" ry="3.3"/></svg>
-        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><line x1="10" y1="0" x2="10" y2="20"/><line x1="0" y1="10" x2="20" y2="10"/><line x1="3" y1="3" x2="17" y2="17"/><line x1="17" y1="3" x2="3" y2="17"/></svg>
-      </span>
-      <button class="bag" id="bag">Bag <span id="bagcount">(0)</span></button>
-    </div>
-    <a class="logo" href="#top" aria-label="ORU home"><img src="assets/img/oru-logo.png" alt="ORU"></a>
-  </div>
+  <nav><a href="#shop">Shop</a><a href="#about">About</a></nav>
+  <button class="bag" id="bag">Bag <span id="bagcount">(0)</span></button>
+  <a class="logo" href="#top" aria-label="ORU home"><img src="assets/img/oru-logo.png" alt="ORU"></a>
 </header>
 
 <main id="top">
 
-  <!-- OPENING: photos cut between positions on the dot grid -->
+  <!-- OPENING: one large photo that fades from picture to picture on the dot grid -->
   <section class="stage" id="stage" aria-labelledby="hero-title">
     <h1 class="sr" id="hero-title">ORU. See you outside.</h1>
-    <div class="slide ph p-a on"><img fetchpriority="high" decoding="sync" src="assets/img/bw/grey-cap-river.jpg" style="object-position:50% 32%" alt="Model crouching by a river in the ORU camp cap"></div>
-    <div class="slide ph p-b"><img data-src="ed-field" style="object-position:50% 12%" alt=""></div>
-    <div class="slide ph p-c"><img data-src="hero-pink-cap" alt=""></div>
-    <div class="slide ph p-d"><img data-src="mountain" style="object-position:50% 30%" alt=""></div>
-    <div class="slide p-e"><div class="ph"><img data-src="grey-cap-river" style="object-position:50% 35%" alt=""></div><div class="ph"><img data-src="ed-field" style="object-position:50% 12%" alt=""></div><div class="ph"><img data-src="roots-forest" alt=""></div><div class="ph"><img data-src="ed-hand" alt=""></div></div>
-    <div class="slide ph p-f"><svg class="tile"><use href="#tO"/></svg></div>
-    <div class="slide ph p-b"><img data-src="ed-hand" alt=""></div>
-    <div class="slide ph p-c"><img data-src="ed-field" alt=""></div>
-    <div class="slide ph p-d"><img data-src="ed-moss" style="object-position:50% 12%" alt=""></div>
-    <div class="slide ph p-a"><img data-src="roots-forest" alt=""></div>
-    <div class="slide ph p-f"><svg class="tile"><use href="#tR"/></svg></div>
-    <div class="slide ph p-d"><img data-src="ed-leaf" style="object-position:50% 25%" alt=""></div>
-    <div class="slide ph p-c"><img data-src="grey-cap-river" alt=""></div>
-    <div class="slide ph p-f"><svg class="tile"><use href="#tU"/></svg></div>
-    <div class="slide ph p-a"><img data-src="ed-moss" style="object-position:50% 15%" alt=""></div>
-    <div class="slide p-g"><div class="ph"><svg class="tile"><use href="#tO"/></svg></div><div class="ph"><svg class="tile"><use href="#tR"/></svg></div><div class="ph"><svg class="tile"><use href="#tU"/></svg></div></div>
+    <div class="frame ph" id="frame">
+      <img class="on" fetchpriority="high" src="assets/img/bw/grey-cap-river.jpg" alt="Model crouching by a river in the ORU camp cap" style="--w:50% 32%;--t:50% 50%">
+      <img data-src="mountain" alt="" style="--w:50% 20%;--t:50% 50%">
+      <img data-src="hero-pink-cap" alt="" style="--w:50% 16%;--t:50% 50%">
+      <img data-src="roots-forest" alt="" style="--w:50% 50%;--t:40% 50%">
+      <img data-src="ed-field" alt="" style="--w:50% 6%;--t:52% 50%">
+      <img data-src="ed-moss" alt="" style="--w:50% 0%;--t:82% 50%">
+      <img data-src="ed-leaf" alt="" style="--w:50% 30%;--t:45% 50%">
+    </div>
 
     <div class="lattice" id="lattice" aria-hidden="true"></div>
-    <div class="mid strip grid" aria-hidden="true">
-      <p class="s1 dt">ORU: No. 001<br>Crafted &amp; designed</p>
-      <div class="y"><span class="n">2</span><span class="n">0</span><span class="n">2</span><span class="n">6</span></div>
-      <p class="s3 dt">See you outside<br>Unisex, one size</p>
-      <div class="s4"><span class="logo"><img src="assets/img/oru-logo.png" alt=""></span></div>
-    </div>
-    <button class="playbtn dt" id="play">(Pause)</button>
-  </section>
-
-  <!-- INDEX -->
-  <section class="index" id="index" aria-label="Index">
-    <div class="view" aria-hidden="true">
-      <div class="slide ph v1 on"><img src="assets/img/bw/grey-cap-river.jpg" alt=""></div>
-      <div class="slide ph v2"><img data-src="hero-pink-cap" alt=""></div>
-      <div class="slide ph v3"><img data-src="ed-moss" alt=""></div>
-      <div class="slide ph v4"><img data-src="stone" alt=""></div>
-      <div class="slide ph v1"><img data-src="ed-leaf" alt=""></div>
-      <div class="slide ph v3"><img data-src="mountain" alt=""></div>
-      <div class="slide ph v2"><img data-src="ed-field" alt=""></div>
-      <div class="slide ph v1"><img data-src="ed-hand" alt=""></div>
-    </div>
-    <div class="grid"><ul class="big">
-      <li><a href="#p1">Camp Cap</a></li>
-      <li><a href="#p5">Rain Shell</a></li>
-      <li><a href="#p4">Heavy Hoodie</a></li>
-      <li><a href="#p2">Stone</a></li>
-      <li><a href="#p5">Moss</a></li>
-      <li><a href="#p1">Dusk</a></li>
-      <li><a href="#about">Unisex</a></li>
-      <li><a href="#about">One size</a></li>
-    </ul></div>
   </section>
 
   <!-- SHOP -->
@@ -327,70 +185,69 @@ footer .end{height:var(--m)}
     <div class="shop grid">
       <article class="product has-alt" id="p1" data-name="Camp Cap, Dusk">
         <div class="img"><img class="main" src="assets/img/cap-pink.jpg" alt="ORU camp cap in dusk pink" loading="lazy"><img class="alt" src="assets/img/bw/hero-pink-cap.jpg" alt="" loading="lazy"></div>
-        <div class="info"><span class="n">1</span><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Dusk<span class="sw"><i style="background:#c99a8e"></i></span></span><button class="add dt">Add +</button></div>
+        <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Dusk</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product has-alt" id="p2" data-name="Camp Cap, Stone">
         <div class="img"><img class="main" src="assets/img/cap-grey.jpg" alt="ORU camp cap in stone grey" loading="lazy"><img class="alt" src="assets/img/bw/grey-cap-river.jpg" alt="" loading="lazy"></div>
-        <div class="info"><span class="n">2</span><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Stone<span class="sw"><i style="background:#7d8285"></i></span></span><button class="add dt">Add +</button></div>
+        <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Stone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product has-alt" id="p3" data-name="Camp Cap, Bone">
         <div class="img"><img class="main" src="assets/img/cap-cream.jpg" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/bw/ed-field.jpg" alt="" loading="lazy"></div>
-        <div class="info"><span class="n">3</span><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Bone<span class="sw"><i style="background:#d6cdb6"></i></span></span><button class="add dt">Add +</button></div>
+        <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Bone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product wide" id="p4" data-name="Heavy Hoodie, Washed Black">
         <div class="img"><img class="main" src="assets/img/hoodie.jpg" alt="ORU hoodie in washed black" loading="lazy"></div>
-        <div class="info"><span class="n">4</span><h3>Heavy Hoodie</h3><span class="price">$115</span><span class="dt">Washed Black<span class="sw"><i style="background:#1b1b1d"></i></span></span><button class="add dt">Add +</button></div>
+        <div class="info"><h3>Heavy Hoodie</h3><span class="price">$115</span><span class="dt">Washed Black</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product wide" id="p5" data-name="Rain Shell, Pale Moss">
         <div class="img"><img class="main" src="assets/img/jacket.jpg" alt="ORU rain shell in pale moss" loading="lazy"></div>
-        <div class="info"><span class="n">5</span><h3>Rain Shell</h3><span class="price">$150</span><span class="dt">Pale Moss<span class="sw"><i style="background:#d9dbb0"></i></span></span><button class="add dt">Add +</button></div>
+        <div class="info"><h3>Rain Shell</h3><span class="price">$150</span><span class="dt">Pale Moss</span><button class="add dt">Add +</button></div>
       </article>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section id="about" aria-label="About">
-    <div class="rows" id="rows"></div>
-
-    <div class="forms">
-      <div class="grid">
-        <p class="tag dt">ORU: The mark</p>
-        <p class="lead">Our mark is built from three simple forms: a circle, a seed and an arch. An O, an R, a U. Everything we make comes back to those three things.</p>
-      </div>
-    </div>
-
-    <div class="photos"><div class="boardwrap"><div class="board">
-      <div class="b-head"><h2>31° 46' N<br>35° 13' E</h2></div>
-      <figure class="b-river ph"><img src="assets/img/bw/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"></figure>
-      <div class="b-text">
+    <div class="photos">
+      <div class="phead"><h2>Worn by anyone.<br>Rooted in everything.</h2><div>
         <p>ORU began with a simple idea: the best days happen outside. On a trail before sunrise, on a rooftop after midnight, on the long way home that you took on purpose.</p>
         <p>We make a small number of things, slowly. Each piece is crafted and designed in Israel, cut unisex and in one size, so it belongs to whoever reaches for it first. No seasons, no noise. Just honest shapes, soft colours borrowed from stone, moss and dusk, and fabrics that get better the more you live in them.</p>
+      </div></div>
+      <div class="block">
+        <figure class="ph large"><img src="assets/img/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"><img class="bw" src="assets/img/bw/grey-cap-river.jpg" alt="" loading="lazy"></figure>
+        <div class="quad">
+          <figure class="ph "><img src="assets/img/ed-field.jpg" alt="Person in the bone camp cap and a white tee walking through a field" loading="lazy"><img class="bw" src="assets/img/bw/ed-field.jpg" alt="" loading="lazy"></figure>
+          <figure class="flat"><img src="assets/img/flat-jacket.jpg" alt="Technical flat drawing of the shell" loading="lazy"></figure>
+          <figure class="ph "><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green garment among leaves" loading="lazy"><img class="bw" src="assets/img/bw/ed-leaf.jpg" alt="" loading="lazy"></figure>
+          <figure class="ph "><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"><img class="bw" src="assets/img/bw/ed-hand.jpg" alt="" loading="lazy"></figure>
+        </div>
       </div>
-      <figure class="b-jacket flat"><img src="assets/img/flat-jacket.jpg" alt="Technical flat drawing of the shell" loading="lazy"></figure>
-      <figure class="b-leaf ph"><img src="assets/img/bw/ed-leaf.jpg" alt="Hand resting on a garment among leaves" loading="lazy"></figure>
-      <figure class="b-moss ph"><img src="assets/img/bw/ed-moss.jpg" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"></figure>
-      <figure class="b-hoodie flat"><img src="assets/img/flat-hoodie.jpg" alt="Technical flat drawing of the hoodie, front and back" loading="lazy"></figure>
-      <figure class="b-stone ph"><img src="assets/img/bw/stone.jpg" alt="Volcanic stone on grey" loading="lazy"></figure>
-      <figure class="b-hand ph"><img src="assets/img/bw/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"></figure>
-      <figure class="b-field ph"><img src="assets/img/bw/ed-field.jpg" alt="Person in the bone camp cap and a white tee walking through a field" loading="lazy"></figure>
-      <figure class="b-roots ph"><img src="assets/img/bw/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"></figure>
-      <figure class="b-boxdots ph"><img src="assets/img/bw/box-dots.jpg" alt="Closed ORU box with a dotted lid" loading="lazy"></figure>
-      <figure class="b-boxopen ph"><img src="assets/img/bw/box-open.jpg" alt="Open black ORU box with See you outside printed on the floor" loading="lazy"></figure>
-      <dl class="b-facts">
-        <div><dt class="dt">Origin</dt><dd>Crafted &amp; designed @ Israel</dd></div>
-        <div><dt class="dt">Fit</dt><dd>Unisex, one size</dd></div>
-        <div><dt class="dt">Edition</dt><dd>No. 001, 2026</dd></div>
-        <div><dt class="dt">Sign-off</dt><dd>See you outside.</dd></div>
-      </dl>
-    </div></div></div>
+      <div class="block flip">
+        <div class="quad">
+          <figure class="ph "><img src="assets/img/stone-2.jpg" alt="Volcanic stone on grey" loading="lazy"><img class="bw" src="assets/img/bw/stone.jpg" alt="" loading="lazy"></figure>
+          <figure class="flat"><img src="assets/img/flat-hoodie.jpg" alt="Technical flat drawing of the hoodie, front and back" loading="lazy"></figure>
+          <figure class="ph two"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"><img class="bw" src="assets/img/bw/roots-forest.jpg" alt="" loading="lazy"></figure>
+        </div>
+        <figure class="ph large"><img src="assets/img/ed-moss.jpg" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"><img class="bw" src="assets/img/bw/ed-moss.jpg" alt="" loading="lazy"></figure>
+      </div>
+      <div class="last">
+        <figure class="ph open"><img src="assets/img/box-open.jpg" alt="Open black ORU box with See you outside printed on the floor" loading="lazy"><img class="bw" src="assets/img/bw/box-open.jpg" alt="" loading="lazy"></figure>
+        <figure class="ph lid"><img src="assets/img/box-dots.jpg" alt="Closed ORU box with a dotted lid" loading="lazy"><img class="bw" src="assets/img/bw/box-dots.jpg" alt="" loading="lazy"></figure>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="grid">
-    <p class="dt">ORU: No. 001<br>© 2026</p>
+    <div><span class="icons" aria-hidden="true">
+        <svg viewBox="0 0 3 2"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/></svg>
+        <svg viewBox="0 0 2 2"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/></svg>
+        <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="10" cy="4.4" rx="8.8" ry="3.3"/><ellipse cx="10" cy="12" rx="8.8" ry="3.3"/><ellipse cx="10" cy="19.6" rx="8.8" ry="3.3"/></svg>
+        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><line x1="10" y1="0" x2="10" y2="20"/><line x1="0" y1="10" x2="20" y2="10"/><line x1="3" y1="3" x2="17" y2="17"/><line x1="17" y1="3" x2="3" y2="17"/></svg>
+      </span></div>
     <p class="dt">Crafted &amp; designed<br>@ [Israel]</p>
-    <p class="dt"><a href="#shop">→ Shop</a><br><a href="#about">→ About</a></p>
+    <p class="dt">31° 46' N<br>35° 13' E</p>
     <p class="dt"><a href="#">Instagram</a><br><a href="#">Shipping</a><br><a href="#">Contact</a></p>
   </div>
   <canvas id="matrix" role="img" aria-label="ORU, drawn in dots"></canvas>
@@ -408,50 +265,24 @@ const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-moti
 $('gridcols').innerHTML='<span></span>'.repeat(12);
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='g'&&!e.metaKey&&!e.ctrlKey)document.querySelector('.grid-overlay').classList.toggle('on')});
 
-// numbered dots: 4 columns x 6 rows
-$('lattice').innerHTML=[0,1,2,3,4,5].map(r=>[1,2,3,4].map(c=>`<i style="left:var(--d${c});top:${8.15+16.74*r}%">${c}</i>`).join('')).join('');
+// dots along the top and bottom of the photo
+$('lattice').innerHTML=[0,5].map(r=>[1,2,3,4].map(c=>`<i style="left:var(--d${c});top:${8.15+16.74*r}%"></i>`).join('')).join('');
 
-// photos for the opening and the index load after the first one
+// photos for the opening load after the first one
 const load=()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src='assets/img/bw/'+i.dataset.src+'.jpg';i.removeAttribute('data-src')});
 document.readyState==='complete'?load():addEventListener('load',load);
 
-// opening: hard cuts in the video's rhythm (medium, short, long)
-const stage=$('stage'),slides=[...stage.querySelectorAll('.slide')],beat=[760,420,1100],play=$('play');
+// opening: each photo holds, then fades into the next
+const stage=$('stage'),slides=[...document.querySelectorAll('#frame img')],hold=4200;
 let at=0,timer=0,playing=!still,seen=true;
-const ready=s=>[...s.querySelectorAll('img')].every(i=>i.src&&i.complete&&i.naturalWidth);
+const ready=i=>i.src&&i.complete&&i.naturalWidth;
 const cut=()=>{
   for(let k=1;k<=slides.length;k++){const n=(at+k)%slides.length;if(ready(slides[n])){slides[at].classList.remove('on');slides[n].classList.add('on');at=n;break}}
   queue();
 };
-const queue=()=>{clearTimeout(timer);if(playing&&seen&&!document.hidden)timer=setTimeout(cut,beat[at%3])};
-const label=()=>play.textContent=playing?'(Pause)':'(Play)';
-play.addEventListener('click',()=>{playing=!playing;label();playing?cut():clearTimeout(timer)});
-label();
+const queue=()=>{clearTimeout(timer);if(playing&&seen&&!document.hidden)timer=setTimeout(cut,hold)};
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;queue()}).observe(stage);
 document.addEventListener('visibilitychange',queue);
-
-// index: each word cuts to its own photo
-const views=document.querySelectorAll('.view .slide');
-document.querySelectorAll('.index li').forEach((li,i)=>{
-  const show=()=>views.forEach((v,j)=>v.classList.toggle('on',i===j));
-  li.addEventListener('pointerenter',show);li.addEventListener('focusin',show);
-});
-
-// running rows slide sideways as you scroll
-const info='ORU: See you outside      No. 001      Unisex, one size      31° 46\' N  35° 13\' E      '.repeat(8);
-const rows=$('rows');
-rows.innerHTML=[0,1,2].map(i=>`<div class="row"${i?' aria-hidden="true"':''}><p class="run dt" aria-hidden="true">${info}</p><${i?'p':'h2'} class="say">Worn by anyone.<br>Rooted in everything.</${i?'p':'h2'}><img class="mark" src="assets/img/oru-logo.png" alt=""></div>`).join('');
-const runs=[...rows.querySelectorAll('.run')],says=[...rows.querySelectorAll('.say')];
-let tick=0;
-const slide=()=>{tick=0;
-  const r=rows.getBoundingClientRect(),vh=innerHeight;
-  if(r.bottom<0||r.top>vh)return;
-  const p=(vh-r.top)/(vh+r.height);          // 0 entering, 1 leaving
-  runs.forEach((x,i)=>x.style.transform=`translateX(${-(i%2?1-p:p)*innerWidth*.6-20}px)`);
-  says.forEach((x,i)=>x.style.transform=i?`translateX(${-(i===1?p*.34:(1-p)*.14)*innerWidth}px)`:'');
-};
-if(!still)addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(slide)},{passive:true});
-slide();
 
 // footer: the mark in dots, on the same 25-dot tiles as the poster. dots flip near the pointer
 const cv=$('matrix'),cx=cv.getContext('2d'),N=75;let px=-99,py=-99,M=0;
@@ -463,7 +294,7 @@ const solid=(c,r)=>{                           // r counted from the top of the 
   return !(x>.67&&x<6&&(y<4||h(3.33,4,2.67)));
 };
 const paint=()=>{
-  const w=cv.clientWidth,s=w/N,above=w<640?26:12,R=24+above,k=Math.min(devicePixelRatio||1,2);
+  const w=cv.clientWidth,s=w/N,above=w<640?14:6,R=24+above,k=Math.min(devicePixelRatio||1,2);
   if(cv.width!==Math.round(w*k)||M!==R){cv.width=Math.round(w*k);cv.height=Math.round(R*s*k);cv.style.height=R*s+'px';M=R}
   cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,w,R*s);cx.fillStyle='#ececec';cx.beginPath();
   for(let r=0;r<R;r++)for(let c=0;c<N;c++){
@@ -477,7 +308,10 @@ let pf=0;const repaint=()=>{pf=pf||requestAnimationFrame(()=>{pf=0;paint()})};
 cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;repaint()});
 cv.addEventListener('pointerleave',()=>{px=py=-99;repaint()});
 paint();
-addEventListener('resize',()=>{repaint();slide()});
+addEventListener('resize',repaint);
+
+// lets a tap show the colour photo on iPhones
+document.querySelector('.photos').addEventListener('touchstart',()=>{},{passive:true});
 
 // bag
 let count=0,tt;const toast=$('toast');
