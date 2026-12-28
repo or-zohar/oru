@@ -7,8 +7,7 @@
 <meta name="claude:search" content="A brand website for ORU, a unisex outdoor clothing label. Grainy black-and-white photos fade into each other on a dot grid. Below are a small shop of caps, a hoodie and a rain shell, the brand story and a photo grid. Pale grey, heavy sans and a dotted typeface, like a moving poster.">
 <meta name="description" content="ORU. Crafted & designed in Israel. Unisex, one size. See you outside.">
 <link rel="icon" href="assets/img/oru-logo.png">
-<link rel="preload" as="image" href="assets/img/bw/grey-cap-river-wide.jpg" media="(min-aspect-ratio:1001/1000)">
-<link rel="preload" as="image" href="assets/img/bw/grey-cap-river.jpg" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="assets/img/bw/grey-cap-river.jpg">
 <style>
 @font-face{font-family:"Dx";src:url("assets/fonts/DxGrafik-SemiBold.otf") format("opentype");font-weight:600;font-display:swap}
 @font-face{font-family:"Dots";src:url("assets/fonts/TheBasics-Dots.otf") format("opentype");font-weight:400;font-display:swap}
@@ -26,7 +25,6 @@
   --d4:calc(var(--m) + 4*var(--step) - 40px);
   --space:clamp(88px,11vw,180px);
   --head:clamp(68px,6vw,88px);
-  --photo:calc(var(--head) + clamp(10px,1.2vw,20px));  /* where the opening photo starts */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -64,14 +62,11 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 /* ---------- opening stage ---------- */
 .stage{position:relative;height:100svh;min-height:560px;overflow:clip;isolation:isolate;background:var(--paper)}
 .lattice{position:absolute;inset:0;z-index:2;mix-blend-mode:difference}
-.lattice i{position:absolute;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#fff}
-.lattice .t{top:calc(var(--photo) + var(--m))}
-.lattice .b{bottom:var(--m)}
-/* one large photo, edge to edge, below the header. each photo fades in over the previous one */
-.frame{position:absolute;inset:var(--photo) 0 0}
+.lattice i{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff}
+/* one large photo from the first dot column to the edge, first dot row to the last. each photo fades in over the previous one */
+.frame{position:absolute;left:var(--d1);right:0;top:8.15%;height:83.7%}
 .frame img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:var(--w);opacity:0;transition:opacity 0s 1.4s}
 .frame img.on{opacity:1;z-index:1;transition:opacity 1.4s ease-in-out}
-@media (max-aspect-ratio:1/1){.frame img{object-position:var(--t)}}
 .frame::after{z-index:2}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
@@ -137,7 +132,8 @@ footer .end{height:var(--m)}
   :root{--d1:20%;--d2:45.2%;--d3:70.4%;--d4:95.6%;--head:64px}
   .strip{display:flex;justify-content:space-between;gap:10px}
   .strip nav{gap:12px}
-  .lattice i{width:11px;height:11px;margin-left:-5px}
+  .lattice i{width:11px;height:11px;margin:-5px 0 0 -5px}
+  .frame img{object-position:var(--t)}
   .product,.product.wide{grid-column:1/13}
   .phead{grid-template-columns:1fr;gap:28px}
   .phead h2{font-size:9.4vw}.phead p{font-size:17px}
@@ -165,10 +161,13 @@ footer .end{height:var(--m)}
   <section class="stage" id="stage" aria-labelledby="hero-title">
     <h1 class="sr" id="hero-title">ORU. See you outside.</h1>
     <div class="frame ph" id="frame">
-      <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/img/bw/grey-cap-river.jpg"><img class="on" fetchpriority="high" src="assets/img/bw/grey-cap-river-wide.jpg" alt="Model crouching by a river in the ORU camp cap and hoodie" style="--w:60% 40%;--t:58% 50%"></picture>
-      <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/bw/hero-pink-cap.jpg"><img data-src="assets/img/bw/hero-pink-cap-wide.jpg" alt="" style="--w:50% 30%;--t:50% 50%"></picture>
-      <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/bw/ed-moss.jpg"><img data-src="assets/img/bw/ed-moss-wide.jpg" alt="" style="--w:55% 30%;--t:97% 50%"></picture>
-      <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/bw/ed-field.jpg"><img data-src="assets/img/bw/ed-field-wide.jpg" alt="" style="--w:55% 25%;--t:52% 50%"></picture>
+      <img class="on" fetchpriority="high" src="assets/img/bw/grey-cap-river.jpg" alt="Model crouching by a river in the ORU camp cap" style="--w:50% 32%;--t:50% 50%">
+      <img data-src="mountain" alt="" style="--w:50% 20%;--t:50% 50%">
+      <img data-src="hero-pink-cap" alt="" style="--w:50% 16%;--t:50% 50%">
+      <img data-src="roots-forest" alt="" style="--w:50% 50%;--t:40% 50%">
+      <img data-src="ed-field" alt="" style="--w:50% 6%;--t:52% 50%">
+      <img data-src="ed-moss" alt="" style="--w:50% 0%;--t:82% 50%">
+      <img data-src="ed-leaf" alt="" style="--w:50% 30%;--t:45% 50%">
     </div>
 
     <div class="lattice" id="lattice" aria-hidden="true"></div>
@@ -260,13 +259,10 @@ $('gridcols').innerHTML='<span></span>'.repeat(12);
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='g'&&!e.metaKey&&!e.ctrlKey)document.querySelector('.grid-overlay').classList.toggle('on')});
 
 // dots along the top and bottom of the photo
-$('lattice').innerHTML=['t','b'].map(r=>[1,2,3,4].map(c=>`<i class="${r}" style="left:var(--d${c})"></i>`).join('')).join('');
+$('lattice').innerHTML=[0,5].map(r=>[1,2,3,4].map(c=>`<i style="left:var(--d${c});top:${8.15+16.74*r}%"></i>`).join('')).join('');
 
 // photos for the opening load after the first one
-const load=()=>{
-  document.querySelectorAll('[data-srcset]').forEach(s=>{s.srcset=s.dataset.srcset;s.removeAttribute('data-srcset')});
-  document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
-};
+const load=()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src='assets/img/bw/'+i.dataset.src+'.jpg';i.removeAttribute('data-src')});
 document.readyState==='complete'?load():addEventListener('load',load);
 
 // opening: each photo holds, then fades into the next
