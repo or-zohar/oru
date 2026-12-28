@@ -19,10 +19,11 @@
   --gap:clamp(10px,1.4vw,22px);
   --m:clamp(16px,2.3vw,36px);
   --dots-x:4;                                       /* spaces between dot columns, margin to margin */
-  --dots-y:3;                                       /* spaces between dot rows, top to bottom of the photo */
+  --dots-y:3;                                       /* spaces between dot rows */
+  --r0:.4;                                          /* the first row sits this far into the photo, the last one below it */
   --d0:calc(var(--m) + 6px);                        /* first dot column, in line with the logo */
   --dx:calc((100% - 2*var(--d0))/var(--dots-x));
-  --dy:calc((91.85% - var(--photo))/var(--dots-y));
+  --dy:calc((96% - var(--photo))/(var(--dots-y) + var(--r0)));
   --space:clamp(88px,11vw,180px);
   --head:clamp(68px,6vw,88px);
   --photo:calc(var(--head) + clamp(14px,1.6vw,26px));  /* top edge of the opening photo, clear of the logo */
@@ -64,10 +65,10 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .stage{position:relative;height:100svh;min-height:560px;overflow:clip;isolation:isolate;background:var(--paper)}
 .lattice{position:absolute;inset:0;z-index:2;mix-blend-mode:difference}
 .lattice i{position:absolute;width:13px;height:13px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff}
-.lattice i{left:calc(var(--d0) + var(--c)*var(--dx));top:calc(var(--photo) + var(--r)*var(--dy))}
+.lattice i{left:calc(var(--d0) + var(--c)*var(--dx));top:calc(var(--photo) + (var(--r) + var(--r0))*var(--dy))}
 .lattice .more{display:none}  /* extra columns and rows, for the phone's finer grid */
-/* one large photo from the second dot column to the edge, first dot row to the last. each photo fades in over the previous one */
-.frame{position:absolute;left:calc(var(--d0) + var(--dx));right:0;top:var(--photo);bottom:8.15%}
+/* one large photo laid under the dot grid; its edges fall between the dots. each photo fades in over the previous one */
+.frame{position:absolute;left:calc(var(--d0) + .6*var(--dx));right:0;top:var(--photo);bottom:8.15%}
 .frame img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:var(--w);opacity:0;transition:opacity 0s 1.4s}
 .frame img.on{opacity:1;z-index:1;transition:opacity 1.4s ease-in-out}
 .frame::after{z-index:2}
@@ -164,9 +165,9 @@ footer .end{height:var(--m)}
   <section class="stage" id="stage" aria-labelledby="hero-title">
     <h1 class="sr" id="hero-title">ORU. See you outside.</h1>
     <div class="frame ph" id="frame">
-      <img class="on" fetchpriority="high" src="assets/img/bw/grey-cap-river.jpg" alt="Model crouching by a river in the ORU camp cap" style="--w:50% 25%;--t:62% 50%">
+      <img class="on" fetchpriority="high" src="assets/img/bw/grey-cap-river.jpg" alt="Model crouching by a river in the ORU camp cap" style="--w:50% 29%;--t:62% 50%">
       <img data-src="mountain" alt="" style="--w:50% 20%;--t:50% 50%">
-      <img data-src="hero-pink-cap" alt="" style="--w:50% 16%;--t:50% 50%">
+      <img data-src="hero-pink-cap" alt="" style="--w:50% 16%;--t:32% 50%">
       <img data-src="roots-forest" alt="" style="--w:50% 50%;--t:40% 50%">
       <img data-src="ed-field" alt="" style="--w:50% 6%;--t:52% 50%">
       <img data-src="ed-moss" alt="" style="--w:50% 0%;--t:97% 50%">
