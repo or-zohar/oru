@@ -146,10 +146,7 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:3p
 .forms{padding-top:var(--space)}
 .forms .lead{grid-column:4/12;font-size:clamp(24px,3.3vw,58px);line-height:1.04;letter-spacing:-.04em;margin-bottom:clamp(40px,5vw,80px)}
 .forms .tag{grid-column:1/4}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(4px,.5vw,8px);margin-inline:var(--m)}
-.tiles .cap{position:absolute;left:14px;top:12px;color:#fff;z-index:1}
-.tiles .r{left:auto;right:14px}
-.key{margin:clamp(28px,3vw,48px) var(--m) 0;list-style:none;border-bottom:1.5px solid var(--ink)}
+.key{margin:0 var(--m);list-style:none;border-bottom:1.5px solid var(--ink)}
 .key li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;border-top:1.5px solid var(--ink);padding:10px 0}
 .key .n{--s:clamp(34px,3.6vw,58px)}
 .key b{grid-column:4/9;font-weight:600;font-size:clamp(36px,5.6vw,100px);line-height:1;letter-spacing:-.045em}
@@ -235,7 +232,6 @@ footer .end{height:var(--m)}
   .product h3,.product .price{font-size:27px}
   .row .say{font-size:9.6vw}
   .row .mark{bottom:auto;top:34px}
-  .tiles{grid-template-columns:1fr}
   .key b{grid-column:3/10}.key .dt{display:none}.key .tile{grid-column:10/13}
   .board{--row:calc(var(--cell)/2)}
   .b-head{grid-area:1/1/2/7;padding:0 0 28px}
@@ -398,11 +394,6 @@ footer .end{height:var(--m)}
       <div class="grid">
         <p class="tag dt">ORU: The mark<br>→ 1 2 3</p>
         <p class="lead">Our mark is built from three simple forms: a circle, a seed and an arch. An O, an R, a U. Everything we make comes back to those three things.</p>
-      </div>
-      <div class="tiles">
-        <div class="ph"><span class="cap dt">O: Circle</span><svg class="tile" role="img" aria-label="A mountain seen through a circle"><use href="#tO"/></svg></div>
-        <div class="ph"><span class="cap dt">R: Seed</span><svg class="tile" role="img" aria-label="Tree roots seen through the seed form"><use href="#tR"/></svg></div>
-        <div class="ph"><span class="cap r dt">U: Arch</span><svg class="tile" role="img" aria-label="Volcanic stone seen through an arch"><use href="#tU"/></svg></div>
       </div>
       <ul class="key">
         <li><span class="n">1</span><b>Light</b><span class="dt">O: Circle</span><svg class="tile" viewBox="0 0 8 8" fill="#ececec" aria-hidden="true"><circle cx="4" cy="4" r="3"/></svg></li>
