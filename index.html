@@ -35,8 +35,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--m)}
 .dt{font-family:"Dots",monospace;font-weight:400;font-size:clamp(13px,1.12vw,17px);line-height:1.2;letter-spacing:.01em}
-/* a digit knocked out of a black disc */
-.n{display:inline-grid;place-items:center;width:var(--s,34px);height:var(--s,34px);border-radius:50%;background:var(--ink);color:var(--paper);font:400 calc(var(--s,34px)*.56)/1 "Dots",monospace;letter-spacing:0;flex:none}
 
 /* film grain, stronger on photos */
 .grain{position:fixed;inset:0;z-index:90;pointer-events:none;background:url(assets/img/grain.png) 0 0/220px;opacity:.07}
@@ -51,11 +49,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 
 /* ---------- info strip: white + difference, so it inverts over photos ---------- */
 .strip{color:#fff;mix-blend-mode:difference;align-items:center;height:var(--head)}
-.strip .y{display:flex;gap:2px;--s:clamp(20px,2.5vw,38px)}
-.strip .n{background:#fff;color:#000}
-.strip .y{grid-column:1/4}
-.strip nav{grid-column:4/7;display:flex;gap:clamp(14px,1.8vw,30px)}
-.strip .bag{grid-column:7/10;justify-self:start;white-space:nowrap}
+.strip nav{grid-column:1/4;display:flex;gap:clamp(14px,1.8vw,30px)}
+.strip .bag{grid-column:4/7;justify-self:start;white-space:nowrap}
 .strip .logo{grid-column:10/13;justify-self:end}
 .strip .logo img{width:clamp(84px,9vw,136px);filter:invert(1)}
 header{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50}
@@ -84,9 +79,9 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .product.wide .img{aspect-ratio:1}
 .product .img img{position:absolute;inset:0;height:100%;object-fit:cover}
 .product .main{mix-blend-mode:multiply}
-.product .alt{visibility:hidden}
-@media (hover:hover){.product.has-alt .img:hover .alt{visibility:visible}}
-.product .info{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline}
+.product .alt{opacity:0;transition:opacity .7s ease}
+@media (hover:hover){.product.has-alt .img:hover .alt{opacity:1}}
+.product .info{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding-top:14px}
 .product h3,.product .price{font-size:clamp(18px,1.6vw,27px);line-height:1.1;letter-spacing:-.03em}
 .product .price{justify-self:end}
 .product .add{justify-self:end;padding:8px 0 8px 14px;margin:-4px 0}
@@ -156,7 +151,6 @@ footer .end{height:var(--m)}
 <div class="grid-overlay" aria-hidden="true"><div class="grid" id="gridcols"></div></div>
 
 <header class="strip grid">
-  <div class="y" aria-label="2026"><span class="n">2</span><span class="n">0</span><span class="n">2</span><span class="n">6</span></div>
   <nav><a href="#shop">Shop</a><a href="#about">About</a></nav>
   <button class="bag" id="bag">Bag <span id="bagcount">(0)</span></button>
   <a class="logo" href="#top" aria-label="ORU home"><img src="assets/img/oru-logo.png" alt="ORU"></a>
@@ -184,15 +178,15 @@ footer .end{height:var(--m)}
   <section id="shop" aria-label="Shop">
     <div class="shop grid">
       <article class="product has-alt" id="p1" data-name="Camp Cap, Dusk">
-        <div class="img"><img class="main" src="assets/img/cap-pink.jpg" alt="ORU camp cap in dusk pink" loading="lazy"><img class="alt" src="assets/img/bw/hero-pink-cap.jpg" alt="" loading="lazy"></div>
+        <div class="img"><img class="main" src="assets/img/cap-pink.jpg" alt="ORU camp cap in dusk pink" loading="lazy"><img class="alt" src="assets/img/hero-pink-cap.jpg" alt="" loading="lazy"></div>
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Dusk</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product has-alt" id="p2" data-name="Camp Cap, Stone">
-        <div class="img"><img class="main" src="assets/img/cap-grey.jpg" alt="ORU camp cap in stone grey" loading="lazy"><img class="alt" src="assets/img/bw/grey-cap-river.jpg" alt="" loading="lazy"></div>
+        <div class="img"><img class="main" src="assets/img/cap-grey.jpg" alt="ORU camp cap in stone grey" loading="lazy"><img class="alt" src="assets/img/grey-cap-river.jpg" alt="" loading="lazy"></div>
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Stone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product has-alt" id="p3" data-name="Camp Cap, Bone">
-        <div class="img"><img class="main" src="assets/img/cap-cream.jpg" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/bw/ed-field.jpg" alt="" loading="lazy"></div>
+        <div class="img"><img class="main" src="assets/img/cap-cream.jpg" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/ed-field.jpg" alt="" loading="lazy"></div>
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Bone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product wide" id="p4" data-name="Heavy Hoodie, Washed Black">
