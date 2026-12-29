@@ -102,6 +102,8 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .photos figure{position:relative;min-width:0;min-height:0}
 .photos figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photos .flat img{object-fit:contain;padding:5%;mix-blend-mode:multiply}
+/* the 3D cap and hoodie: their grey backdrop is lifted to white, then multiplied into the page */
+.photos .flat video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2%;filter:brightness(1.1);mix-blend-mode:multiply}
 .large{aspect-ratio:.8}
 .flip .large{aspect-ratio:.768}
 .quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,443fr) minmax(0,407fr);gap:var(--gap)}
@@ -206,7 +208,7 @@ footer .end{height:var(--m)}
         <figure class="ph large"><img src="assets/img/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"><img class="bw" src="assets/img/bw/grey-cap-river.jpg" alt="" loading="lazy"></figure>
         <div class="quad">
           <figure class="ph "><img src="assets/img/ed-field.jpg" alt="Person in the bone camp cap and a white tee walking through a field" loading="lazy"><img class="bw" src="assets/img/bw/ed-field.jpg" alt="" loading="lazy"></figure>
-          <figure class="flat"><img src="assets/img/flat-jacket.jpg" alt="Technical flat drawing of the shell" loading="lazy"></figure>
+          <figure class="flat"><video class="spin" src="assets/video/cap-turntable.mp4" poster="assets/video/cap-poster.png" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the camp cap, turning a full circle"></video></figure>
           <figure class="ph "><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green garment among leaves" loading="lazy"><img class="bw" src="assets/img/bw/ed-leaf.jpg" alt="" loading="lazy"></figure>
           <figure class="ph "><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"><img class="bw" src="assets/img/bw/ed-hand.jpg" alt="" loading="lazy"></figure>
         </div>
@@ -214,7 +216,7 @@ footer .end{height:var(--m)}
       <div class="block flip">
         <div class="quad">
           <figure class="ph "><img src="assets/img/stone-2.jpg" alt="Volcanic stone on grey" loading="lazy"><img class="bw" src="assets/img/bw/stone.jpg" alt="" loading="lazy"></figure>
-          <figure class="flat"><img src="assets/img/flat-hoodie.jpg" alt="Technical flat drawing of the hoodie, front and back" loading="lazy"></figure>
+          <figure class="flat"><video class="spin" src="assets/video/hoodie-turntable.mp4" poster="assets/video/hoodie-poster.png" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the hoodie, turning a full circle"></video></figure>
           <figure class="ph two"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"><img class="bw" src="assets/img/bw/roots-forest.jpg" alt="" loading="lazy"></figure>
         </div>
         <figure class="ph large"><img src="assets/img/ed-moss.jpg" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"><img class="bw" src="assets/img/bw/ed-moss.jpg" alt="" loading="lazy"></figure>
@@ -280,6 +282,12 @@ const cut=()=>{
 const queue=()=>{clearTimeout(timer);if(playing&&seen&&!document.hidden)timer=setTimeout(cut,hold)};
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;queue()}).observe(stage);
 document.addEventListener('visibilitychange',queue);
+
+// 3D cap and hoodie: each loads and turns only while it is on screen; both stay still with reduced motion
+if(!still){
+  const spin=new IntersectionObserver(l=>l.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{rootMargin:'200px'});
+  document.querySelectorAll('.spin').forEach(v=>spin.observe(v));
+}
 
 // footer: the mark in dots, on the same 25-dot tiles as the poster. dots flip near the pointer
 const cv=$('matrix'),cx=cv.getContext('2d'),N=75;let px=-99,py=-99,M=0;
