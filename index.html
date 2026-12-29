@@ -74,11 +74,12 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ---------- shop ---------- */
-#shop{padding-top:var(--m);scroll-margin-top:var(--head)}
+#shop{padding-top:calc(var(--space)/2);scroll-margin-top:calc(var(--head) + 2vw - var(--space)/2)}
 .shop{row-gap:clamp(48px,5vw,88px)}
 .product{grid-column:span 4;scroll-margin-top:110px}
 .product.wide{grid-column:span 6}
-.product .img{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;background:var(--paper)}
+.product .img{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;background:var(--paper)}
+.product.wide .img{aspect-ratio:1}
 .product .img img{position:absolute;inset:0;height:100%;object-fit:cover}
 .product .main{mix-blend-mode:multiply}
 .product .alt{opacity:0;transition:opacity .7s ease}
@@ -233,7 +234,7 @@ footer .end{height:var(--m)}
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Stone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product has-alt" id="p3" data-name="Camp Cap, Bone">
-        <div class="img"><img class="main" src="assets/img/cap-cream.jpg?v=3" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/ed-field.jpg" alt="" loading="lazy" style="object-position:50% 25%"></div>
+        <div class="img"><img class="main" src="assets/img/cap-cream.jpg?v=3" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/ed-field.jpg" alt="" loading="lazy"></div>
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Bone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product wide" id="p4" data-name="Heavy Hoodie, Washed Black">
