@@ -102,8 +102,8 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .photos figure{position:relative;min-width:0;min-height:0}
 .photos figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photos .flat img{object-fit:contain;padding:5%;mix-blend-mode:multiply}
-/* the 3D cap and hoodie: their grey backdrop is lifted to white, then multiplied into the page */
-.photos .flat video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2%;filter:brightness(1.1);mix-blend-mode:multiply}
+/* the 3D cap and hoodie: #ink turns their backdrop fully transparent and keeps only the drawing, so the page itself shows behind them */
+.photos .flat video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2%;filter:url(#ink)}
 .large{aspect-ratio:.8}
 .flip .large{aspect-ratio:.768}
 .quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,443fr) minmax(0,407fr);gap:var(--gap)}
@@ -163,6 +163,9 @@ footer .end{height:var(--m)}
 </head>
 <body>
 <div class="grid-overlay" aria-hidden="true"><div class="grid" id="gridcols"></div></div>
+
+<!-- backdrop is 233 of 255. anything from 229 up becomes clear, darker tones become ink of the matching strength -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1135 0 0 1 0"/></filter></svg>
 
 <header class="strip grid">
   <a class="logo" href="#top" aria-label="ORU home"><img src="assets/img/oru-logo.png" alt="ORU"></a>
