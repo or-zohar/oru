@@ -109,8 +109,12 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,443fr) minmax(0,407fr);gap:var(--gap)}
 .flip .quad{grid-template-rows:minmax(0,421fr) minmax(0,457fr)}
 .two{grid-column:span 2}
-.last{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:end}
-.open{grid-column:span 2;aspect-ratio:4/3}
+/* box and bags: the open box sets the height, the bags and the closed box fill the other two columns. the bags stay in colour */
+.last{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
+.open{grid-column:span 2;grid-row:span 2;aspect-ratio:4/3}
+.tall{grid-row:span 2}
+.photos .tall img{object-position:52% 50%}
+.photos .top img{object-position:42% 50%}
 .lid{aspect-ratio:1200/670}
 /* black and white sits on top of the colour photo and fades away on hover */
 .photos .bw{transition:opacity .7s ease}
@@ -142,7 +146,8 @@ footer .end{height:var(--m)}
   .block{grid-template-columns:1fr}
   .quad{aspect-ratio:.787}.flip .quad{aspect-ratio:.764}
   .flip .large{order:-1}
-  .last{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .last{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto}
+  .open{grid-row:auto}.tall{aspect-ratio:.66}
   footer .grid>*{grid-column:span 6;margin-bottom:22px}
   footer .grid>:nth-child(even){text-align:right}
 }
@@ -208,7 +213,7 @@ footer .end{height:var(--m)}
         <figure class="ph large"><img src="assets/img/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"><img class="bw" src="assets/img/bw/grey-cap-river.jpg" alt="" loading="lazy"></figure>
         <div class="quad">
           <figure class="ph "><img src="assets/img/ed-field.jpg" alt="Person in the bone camp cap and a white tee walking through a field" loading="lazy"><img class="bw" src="assets/img/bw/ed-field.jpg" alt="" loading="lazy"></figure>
-          <figure class="flat"><video class="spin" src="assets/video/camp-cap.mp4" poster="assets/video/camp-cap.png" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the camp cap, turning a full circle"></video></figure>
+          <figure class="flat"><video class="spin" src="assets/video/cap-turntable.mp4" poster="assets/video/cap-poster.png" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the camp cap, turning a full circle"></video></figure>
           <figure class="ph "><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green garment among leaves" loading="lazy"><img class="bw" src="assets/img/bw/ed-leaf.jpg" alt="" loading="lazy"></figure>
           <figure class="ph "><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"><img class="bw" src="assets/img/bw/ed-hand.jpg" alt="" loading="lazy"></figure>
         </div>
@@ -223,6 +228,8 @@ footer .end{height:var(--m)}
       </div>
       <div class="last">
         <figure class="ph open"><img src="assets/img/box-open.jpg" alt="Open black ORU box with See you outside printed on the floor" loading="lazy"><img class="bw" src="assets/img/bw/box-open.jpg" alt="" loading="lazy"></figure>
+        <figure class="ph tall"><img src="assets/img/bag-kraft.jpg" alt="Kraft paper ORU bag with the logo across its base" loading="lazy"></figure>
+        <figure class="ph top"><img src="assets/img/bag-black.jpg" alt="Black ORU paper bag with the logo in bare kraft" loading="lazy"></figure>
         <figure class="ph lid"><img src="assets/img/box-dots.jpg" alt="Closed ORU box with a dotted lid" loading="lazy"><img class="bw" src="assets/img/bw/box-dots.jpg" alt="" loading="lazy"></figure>
       </div>
     </div>
