@@ -98,17 +98,26 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .phead h2{font-size:clamp(34px,4.5vw,84px);font-weight:600;line-height:.95;letter-spacing:-.045em}
 .phead p{font-size:clamp(15px,1.4vw,23px);line-height:1.28;letter-spacing:-.02em}
 .phead p+p{margin-top:1em}
-.block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+/* the two columns take turns: the left photo holds while the right column scrolls, then the right photo holds while the left one catches up, and from there they move together. --ta/--tb: where each photo rests, --run: how long it holds */
+.duo{--w:calc((100vw - 2*var(--m) - var(--gap))/2);--ha:calc(var(--w)/.8);--hb:calc(var(--w)/.768);
+  --ta:min((100svh - var(--ha))/2,100svh - var(--ha) - var(--gap));--tb:min((100svh - var(--hb))/2,100svh - var(--hb) - var(--gap));
+  --run:calc(var(--ha) + var(--gap) + var(--ta) - var(--tb));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.col{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.hold::after{content:"";display:block;height:var(--run)}
+.photos .hold .large{position:sticky;top:var(--ta)}
+.photos .hold.b .large{top:var(--tb)}
 .photos figure{position:relative;min-width:0;min-height:0}
 .photos figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photos .flat img{object-fit:contain;padding:5%;mix-blend-mode:multiply}
 /* the 3D cap and hoodie: #ink turns their backdrop fully transparent and keeps only the drawing, so the page itself shows behind them */
 .photos .flat video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2%;filter:url(#ink)}
-.large{aspect-ratio:.8}
-.flip .large{aspect-ratio:.768}
+.a.quad,.a .large{aspect-ratio:.8}
+.b.quad,.b .large{aspect-ratio:.768}
 .quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,443fr) minmax(0,407fr);gap:var(--gap)}
-.flip .quad{grid-template-rows:minmax(0,421fr) minmax(0,457fr)}
+.quad.b{grid-template-rows:minmax(0,421fr) minmax(0,457fr)}
 .two{grid-column:span 2}
+.cell{display:contents}
 /* box and bags: the open box sets the height, the bags and the closed box fill the other two columns */
 .last{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
 .open{grid-column:span 2;grid-row:span 2;aspect-ratio:4/3}
@@ -150,9 +159,25 @@ footer .end{height:var(--m)}
   .product,.product.wide{grid-column:1/13}
   .phead{grid-template-columns:1fr;gap:28px}
   .phead h2{font-size:9.4vw}.phead p{font-size:17px}
-  .block{grid-template-columns:1fr}
-  .quad{aspect-ratio:.787}.flip .quad{aspect-ratio:.764}
-  .flip .large{order:-1}
+  /* on a phone the large photo holds in the middle of the screen; the right column slides up over it, then the left one, and they leave together.
+     each photo and its small pictures share one grid: an item's rows are how far it may hold */
+  .duo{--w:calc(100vw - 2*var(--m));--da:calc(var(--ha) + var(--gap));--db:calc(var(--hb) + var(--gap));
+    --a1:calc((var(--ha) - var(--gap))*.5212);--a2:calc((var(--ha) - var(--gap))*.4788);--b1:calc((var(--hb) - var(--gap))*.4795);--b2:calc((var(--hb) - var(--gap))*.5205);
+    grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0;
+    grid-template-rows:var(--da) calc(var(--a1) + var(--gap)) calc(var(--a2) + var(--gap)) var(--a1) var(--gap) var(--a2) var(--gap) var(--db) calc(var(--b1) + var(--gap)) calc(var(--b2) + var(--gap)) var(--b1) var(--gap) var(--b2)}
+  .col,.duo .quad{display:contents}.hold::after{content:none}
+  .duo .quad figure{background:var(--paper);box-shadow:0 0 0 var(--gap) var(--paper)}
+  .duo .quad>*{z-index:1}
+  .duo .cell{display:block;pointer-events:none}.cell figure{pointer-events:auto}
+  .hold.a{grid-area:1/1/7/3}.photos .hold.a .large{height:var(--ha)}
+  .hold.b{grid-area:8/1/14/3}.photos .hold.b .large{height:var(--hb)}
+  .quad.a>:nth-child(1){grid-area:4/1/5/2}
+  .quad.a>:nth-child(2){grid-area:2/2/5/3}.photos .quad.a>:nth-child(2) figure{position:sticky;top:var(--ta);height:var(--a1)}
+  .quad.a>:nth-child(3){grid-area:6/1/7/2}
+  .quad.a>:nth-child(4){grid-area:3/2/7/3}.photos .quad.a>:nth-child(4) figure{position:sticky;top:calc(var(--ta) + var(--a1) + var(--gap));height:var(--a2)}
+  .quad.b>:nth-child(1){grid-area:11/1/12/2}
+  .quad.b>:nth-child(2){grid-area:9/2/12/3}.photos .quad.b>:nth-child(2) figure{position:sticky;top:var(--tb);height:var(--b1)}
+  .quad.b>:nth-child(3){grid-area:13/1/14/3}
   .last{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto}
   .open{grid-row:auto}.tall{aspect-ratio:.66}
   .words{grid-template-columns:1fr;gap:28px;font-size:17px}
@@ -220,22 +245,24 @@ footer .end{height:var(--m)}
         <p>ORU began with a simple idea: the best days happen outside. On a trail before sunrise, on a rooftop after midnight, on the long way home that you took on purpose.</p>
         <p>We make a small number of things, slowly. Each piece is crafted and designed in Israel, cut unisex and in one size, so it belongs to whoever reaches for it first. No seasons, no noise. Just honest shapes, soft colours borrowed from stone, moss and dusk, and fabrics that get better the more you live in them.</p>
       </div></div>
-      <div class="block">
-        <figure class="ph large"><img src="assets/img/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"><img class="bw" src="assets/img/bw/grey-cap-river.jpg" alt="" loading="lazy"></figure>
-        <div class="quad">
-          <figure class="ph "><img src="assets/img/ed-field.jpg" alt="Person in the bone camp cap and a white tee walking through a field" loading="lazy"><img class="bw" src="assets/img/bw/ed-field.jpg" alt="" loading="lazy"></figure>
-          <figure class="flat"><video class="spin" src="assets/video/camp-cap.mp4?v=2" poster="assets/video/camp-cap.png?v=2" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the camp cap, turning a full circle"></video></figure>
-          <figure class="ph "><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green garment among leaves" loading="lazy"><img class="bw" src="assets/img/bw/ed-leaf.jpg" alt="" loading="lazy"></figure>
-          <figure class="ph "><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"><img class="bw" src="assets/img/bw/ed-hand.jpg" alt="" loading="lazy"></figure>
-        </div>
-      </div>
-      <div class="block flip">
-        <div class="quad">
+      <div class="duo">
+        <div class="col">
+        <div class="hold a"><figure class="ph large"><img src="assets/img/grey-cap-river.jpg" alt="Model crouching by a river in the stone camp cap" loading="lazy"><img class="bw" src="assets/img/bw/grey-cap-river.jpg" alt="" loading="lazy"></figure></div>
+        <div class="quad b">
           <figure class="ph "><img src="assets/img/stone-2.jpg" alt="Volcanic stone on grey" loading="lazy"><img class="bw" src="assets/img/bw/stone.jpg" alt="" loading="lazy"></figure>
-          <figure class="flat"><video class="spin" src="assets/video/hoodie-turntable.mp4" poster="assets/video/hoodie-poster.png" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the hoodie, turning a full circle"></video></figure>
+          <div class="cell"><figure class="flat"><video class="spin" src="assets/video/hoodie-turntable.mp4" poster="assets/video/hoodie-poster.png" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the hoodie, turning a full circle"></video></figure></div>
           <figure class="ph two"><img src="assets/img/roots-forest.jpg" alt="Tree roots across a forest floor" loading="lazy"><img class="bw" src="assets/img/bw/roots-forest.jpg" alt="" loading="lazy"></figure>
         </div>
-        <figure class="ph large"><img src="assets/img/ed-moss.jpg" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"><img class="bw" src="assets/img/bw/ed-moss.jpg" alt="" loading="lazy"></figure>
+        </div>
+        <div class="col">
+        <div class="quad a">
+          <figure class="ph "><img src="assets/img/ed-field.jpg" alt="Person in the bone camp cap and a white tee walking through a field" loading="lazy"><img class="bw" src="assets/img/bw/ed-field.jpg" alt="" loading="lazy"></figure>
+          <div class="cell"><figure class="flat"><video class="spin" src="assets/video/camp-cap.mp4?v=2" poster="assets/video/camp-cap.png?v=2" width="1440" height="1440" muted loop playsinline preload="none" role="img" aria-label="Line-drawn 3D model of the camp cap, turning a full circle"></video></figure></div>
+          <figure class="ph "><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green garment among leaves" loading="lazy"><img class="bw" src="assets/img/bw/ed-leaf.jpg" alt="" loading="lazy"></figure>
+          <div class="cell"><figure class="ph "><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"><img class="bw" src="assets/img/bw/ed-hand.jpg" alt="" loading="lazy"></figure></div>
+        </div>
+        <div class="hold b"><figure class="ph large"><img src="assets/img/ed-moss.jpg" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"><img class="bw" src="assets/img/bw/ed-moss.jpg" alt="" loading="lazy"></figure></div>
+        </div>
       </div>
       <div class="last">
         <figure class="ph open"><img src="assets/img/box-open.jpg" alt="Open black ORU box with See you outside printed on the floor" loading="lazy"><img class="bw" src="assets/img/bw/box-open.jpg" alt="" loading="lazy"></figure>
