@@ -88,6 +88,12 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .product h3,.product .price{font:400 clamp(13px,1.12vw,17px)/1.2 "Dots",monospace;letter-spacing:.01em}
 .product .price{justify-self:end}
 .product .add{justify-self:end;padding:8px 0 8px 14px;margin:-4px 0}
+.product.cut .main{mix-blend-mode:normal}
+/* keychain: four cords, one product */
+.tone{display:flex;flex-wrap:wrap;gap:0 .9em}
+.tone button{padding:8px 0;margin:-8px 0;opacity:.45}
+.tone button[aria-pressed=true]{opacity:1}
+.tone button:hover{opacity:1}
 .product .add:hover{text-decoration:underline;text-underline-offset:3px}
 
 #about{scroll-margin-top:-60px}
@@ -150,6 +156,7 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .words p+p{margin-top:1em}
 .words ul{font-family:"Dots",monospace;font-weight:400;letter-spacing:0;word-spacing:.16em}
 .words ul{list-style:none}
+.words .keys{width:clamp(110px,10.5vw,200px);margin:clamp(48px,6vw,110px) 0 0 7vw}
 
 /* ---------- cut-out shapes: three garments as pure ink, with a lot of empty page around each ---------- */
 .shapes{--air:clamp(110px,14vw,260px);display:flex;flex-direction:column;gap:var(--air);padding:calc(var(--air)*1.25) 0 calc(var(--air)*.6);overflow:hidden}
@@ -229,8 +236,8 @@ footer .end{height:var(--m)}
     <h1 class="sr" id="hero-title">ORU. See you outside.</h1>
     <div class="frame ph" id="frame">
       <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/img/grey-cap-river.jpg"><img class="on" data-sky fetchpriority="high" src="assets/img/hero/river.jpg" alt="Model crouching by a river in the ORU camp cap and hoodie" style="--w:55% 50%;--t:58% 50%"></picture>
-      <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/hero-pink-cap.jpg"><img data-src="assets/img/hero/forest.jpg" alt="" style="--w:50% 40%;--t:50% 50%"></picture>
-      <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/ed-moss.jpg"><img data-src="assets/img/hero/moss.jpg" alt="" style="--w:40% 40%;--t:97% 50%"></picture>
+      <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/hero-pink-cap.jpg?v=2"><img data-src="assets/img/hero/forest.jpg?v=2" alt="" style="--w:50% 40%;--t:50% 50%"></picture>
+      <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/ed-moss.jpg?v=2"><img data-src="assets/img/hero/moss.jpg?v=2" alt="" style="--w:40% 40%;--t:97% 50%"></picture>
       <picture><source media="(max-aspect-ratio:1/1)" data-srcset="assets/img/ed-field.jpg"><img data-src="assets/img/hero/field.jpg" alt="" style="--w:50% 40%;--t:52% 50%"></picture>
     </div>
 
@@ -240,7 +247,7 @@ footer .end{height:var(--m)}
   <section id="shop" aria-label="Shop">
     <div class="shop grid">
       <article class="product has-alt" id="p1" data-name="Camp Cap, Dusk">
-        <div class="img"><img class="main" src="assets/img/cap-pink.jpg?v=3" alt="ORU camp cap in dusk pink" loading="lazy"><img class="alt" src="assets/img/hero-pink-cap.jpg" alt="" loading="lazy"></div>
+        <div class="img"><img class="main" src="assets/img/cap-pink.jpg?v=3" alt="ORU camp cap in dusk pink" loading="lazy"><img class="alt" src="assets/img/hero-pink-cap.jpg?v=2" alt="" loading="lazy"></div>
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Dusk</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product has-alt" id="p2" data-name="Camp Cap, Stone">
@@ -258,6 +265,18 @@ footer .end{height:var(--m)}
       <article class="product wide" id="p5" data-name="Rain Shell, Pale Moss">
         <div class="img"><img class="main" src="assets/img/jacket.jpg" alt="ORU rain shell in pale moss" loading="lazy"></div>
         <div class="info"><h3>Rain Shell</h3><span class="price">$150</span><span class="dt">Pale Moss</span><button class="add dt">Add +</button></div>
+      </article>
+      <article class="product cut" id="p6" data-name="Oversized Tee, White">
+        <div class="img"><img class="main" src="assets/img/tee-white.webp" alt="ORU oversized t-shirt in white" loading="lazy"></div>
+        <div class="info"><h3>Oversized Tee</h3><span class="price">$45</span><span class="dt">White</span><button class="add dt">Add +</button></div>
+      </article>
+      <article class="product" id="p7" data-name="Oversized Pants, Black">
+        <div class="img"><img class="main" src="assets/img/pants-black.jpg" alt="ORU oversized jeans in washed black" loading="lazy"></div>
+        <div class="info"><h3>Oversized Pants</h3><span class="price">$95</span><span class="dt">Black</span><button class="add dt">Add +</button></div>
+      </article>
+      <article class="product tones" id="p8" data-name="Keychain, Dusk">
+        <div class="img"><img class="main" src="assets/img/key-dusk.jpg" alt="ORU keychain: carabiner, braided cord, square tag, keys and clear beads" loading="lazy"></div>
+        <div class="info"><h3>Keychain</h3><span class="price">$25</span><span class="dt tone" role="group" aria-label="Cord colour"><button aria-pressed="true">Dusk</button><button aria-pressed="false">Moss</button><button aria-pressed="false">Sand</button><button aria-pressed="false">Black</button></span><button class="add dt">Add +</button></div>
       </article>
     </div>
   </section>
@@ -286,21 +305,22 @@ footer .end{height:var(--m)}
           <figure class="ph "><img src="assets/img/ed-leaf.jpg" alt="Hand resting on a green garment among leaves" loading="lazy"><img class="bw" src="assets/img/bw/ed-leaf.jpg" alt="" loading="lazy"></figure>
           <div class="cell"><figure class="ph "><img src="assets/img/ed-hand.jpg" alt="Hand resting on lichen-covered bark" loading="lazy"><img class="bw" src="assets/img/bw/ed-hand.jpg" alt="" loading="lazy"></figure></div>
         </div>
-        <div class="hold b"><figure class="ph large"><img src="assets/img/ed-moss.jpg" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"><img class="bw" src="assets/img/bw/ed-moss.jpg" alt="" loading="lazy"></figure></div>
+        <div class="hold b"><figure class="ph large"><img src="assets/img/ed-moss.jpg?v=2" alt="Model in a black hoodie and grey cap crouching on mossy rock" loading="lazy"><img class="bw" src="assets/img/bw/ed-moss.jpg?v=2" alt="" loading="lazy"></figure></div>
         </div>
       </div>
       </div>
       <div class="last">
-        <figure class="ph open"><img src="assets/img/box-kraft-open.jpg" alt="Open kraft ORU box with See you outside printed in black on the floor" loading="lazy"><img class="bw" src="assets/img/bw/box-kraft-open.jpg" alt="" loading="lazy"></figure>
+        <figure class="ph open"><img src="assets/img/box-kraft-open.jpg?v=2" alt="Open kraft ORU box with See you outside printed in black on the floor" loading="lazy"><img class="bw" src="assets/img/bw/box-kraft-open.jpg?v=2" alt="" loading="lazy"></figure>
         <figure class="ph tall"><img src="assets/img/bag-kraft.jpg?v=2" alt="Kraft paper ORU bag with a rising black circle and the logo" loading="lazy"><img class="bw" src="assets/img/bw/bag-kraft.jpg?v=2" alt="" loading="lazy"></figure>
         <figure class="ph top"><img src="assets/img/bag-black.jpg?v=2" alt="Back of the ORU bag: a large kraft circle on black" loading="lazy"><img class="bw" src="assets/img/bw/bag-black.jpg?v=2" alt="" loading="lazy"></figure>
-        <figure class="ph lid"><img src="assets/img/box-kraft.jpg" alt="Kraft ORU box with black circles inside a frosted sleeve" loading="lazy"><img class="bw" src="assets/img/bw/box-kraft.jpg" alt="" loading="lazy"></figure>
+        <figure class="ph lid"><img src="assets/img/box-kraft.jpg?v=2" alt="Kraft ORU box with black circles inside a frosted sleeve" loading="lazy"><img class="bw" src="assets/img/bw/box-kraft.jpg?v=2" alt="" loading="lazy"></figure>
       </div>
     </div>
     <div class="words">
       <div>
         <p>The box is for keeping things in. The bag is for taking them out. Neither is meant to stay on a shelf for long.</p>
         <p>Our name is three simple shapes. You will find them on a cap, on a box and, once you start looking, almost everywhere outside.</p>
+        <img class="keys" src="assets/img/shape-keychain.webp" width="1000" height="1800" alt="Ink drawing of the ORU keychain" loading="lazy">
       </div>
       <ul>
         <li>Leave early.</li>
@@ -357,7 +377,7 @@ const load=()=>{
 document.readyState==='complete'?load():addEventListener('load',load);
 
 // opening: each photo holds, then fades into the next
-const stage=$('stage'),slides=[...document.querySelectorAll('#frame img')],hold=4200;
+const stage=$('stage'),slides=[...document.querySelectorAll('#frame img')],hold=3700;
 let at=0,timer=0,playing=!still,seen=true;
 const ready=i=>i.src&&i.complete&&i.naturalWidth;
 const strip=document.querySelector('.strip'),frame=$('frame');
@@ -470,6 +490,11 @@ document.querySelector('.photos').addEventListener('touchstart',()=>{},{passive:
 // bag
 let count=0,tt;const toast=$('toast');
 const say=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+document.querySelectorAll('.tone button').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.closest('.product'),name=b.textContent;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  p.querySelector('.main').src='assets/img/key-'+name.toLowerCase()+'.jpg';p.dataset.name='Keychain, '+name;
+}));
 document.querySelectorAll('.product').forEach(p=>p.querySelector('.add').addEventListener('click',()=>{count++;$('bagcount').textContent='('+count+')';say(p.dataset.name+': added to bag')}));
 $('bag').addEventListener('click',()=>say(count?count+' item'+(count>1?'s':'')+' in your bag':'Your bag is empty'));
 }
