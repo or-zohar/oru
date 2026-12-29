@@ -74,12 +74,11 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ---------- shop ---------- */
-#shop{padding-top:var(--space);scroll-margin-top:-40px}
+#shop{padding-top:var(--m);scroll-margin-top:var(--head)}
 .shop{row-gap:clamp(48px,5vw,88px)}
 .product{grid-column:span 4;scroll-margin-top:110px}
 .product.wide{grid-column:span 6}
-.product .img{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;background:var(--paper)}
-.product.wide .img{aspect-ratio:1}
+.product .img{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;background:var(--paper)}
 .product .img img{position:absolute;inset:0;height:100%;object-fit:cover}
 .product .main{mix-blend-mode:multiply}
 .product .alt{opacity:0;transition:opacity .7s ease}
@@ -96,9 +95,9 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .photos{padding:var(--space) var(--m) 0;display:grid;gap:var(--gap)}
 .phead{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}
 .phead h2{font-size:clamp(34px,4.5vw,84px);font-weight:600;line-height:1.1;letter-spacing:-.045em}
-.phead p{font-size:clamp(15px,1.4vw,23px);line-height:1.28;letter-spacing:-.02em}
-.phead p+p{margin-top:1em}
-/* the text types itself as you scroll: heading and photos hold still for --run while the letters appear, and each new line pushes the photos down.
+.phead p{font-size:clamp(14px,1.15vw,20px);line-height:1.3;letter-spacing:-.015em}
+.phead p+p{margin-top:.7em}
+/* the text types itself as you scroll: heading and photos hold still for --run while the letters appear. the photos sit under the finished text from the start, so they never move.
    --full: height of the finished text, set by the script. without the script, or with reduced motion, the text is simply there */
 .tale{--below:calc(clamp(28px,4vw,72px) + var(--gap));--run:215svh;--rest:calc(var(--head) + 3svh)}
 .intro{margin-bottom:var(--below)}
@@ -168,7 +167,7 @@ footer .end{height:var(--m)}
   .strip{gap:12px}
   .product,.product.wide{grid-column:1/13}
   .phead{grid-template-columns:1fr;gap:28px}
-  .phead h2{font-size:9.4vw}.phead p{font-size:17px}
+  .phead h2{font-size:9.4vw}.phead p{font-size:15px}
   /* on a phone the large photo holds in the middle of the screen; the right column slides up over it, then the left one, and they leave together.
      each photo and its small pictures share one grid: an item's rows are how far it may hold */
   .duo{--w:calc(100vw - 2*var(--m));--da:calc(var(--ha) + var(--gap));--db:calc(var(--hb) + var(--gap));
@@ -234,7 +233,7 @@ footer .end{height:var(--m)}
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Stone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product has-alt" id="p3" data-name="Camp Cap, Bone">
-        <div class="img"><img class="main" src="assets/img/cap-cream.jpg?v=3" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/ed-field.jpg" alt="" loading="lazy"></div>
+        <div class="img"><img class="main" src="assets/img/cap-cream.jpg?v=3" alt="ORU camp cap in bone" loading="lazy"><img class="alt" src="assets/img/ed-field.jpg" alt="" loading="lazy" style="object-position:50% 25%"></div>
         <div class="info"><h3>Camp Cap</h3><span class="price">$49</span><span class="dt">Bone</span><button class="add dt">Add +</button></div>
       </article>
       <article class="product wide" id="p4" data-name="Heavy Hoodie, Washed Black">
@@ -362,29 +361,20 @@ if(!still){
 
 // about: the text is typed by the scroll itself, so it runs as fast or as slow as you do, and backwards too
 if(!still){
-  const tale=document.querySelector('.tale'),head=tale.querySelector('.phead'),title=head.querySelector('h2'),duo=tale.querySelector('.duo'),intro=tale.querySelector('.intro');
+  const tale=document.querySelector('.tale'),head=tale.querySelector('.phead'),intro=tale.querySelector('.intro');
   const ps=[...head.querySelectorAll('p')].map(p=>{const text=p.textContent,done=document.createElement('span'),todo=document.createElement('span');todo.className='todo';p.replaceChildren(done,todo);return{text,done,todo}});
-  const total=ps.reduce((n,p)=>n+p.text.length,0);let lines=[],full=0,run=1,rest=0,was=-1,tick=0;
+  const total=ps.reduce((n,p)=>n+p.text.length,0);let full=0,run=1,rest=0,was=-1,tick=0;
   const write=n=>{                              // the whole text is always laid out; only the typed part is coloured, so words never jump between lines
     if(n===was)return;was=n;let left=n;
     for(const p of ps){const k=Math.max(0,Math.min(left,p.text.length));p.done.textContent=p.text.slice(0,k);p.todo.textContent=p.text.slice(k);p.done.classList.toggle('now',left>0&&left<=p.text.length&&n<total);left-=p.text.length}
   };
   const step=()=>{
-    tick=0;const at=(rest-intro.getBoundingClientRect().top)/run,raw=(at-.025)/.94*total,x=Math.max(0,Math.min(total,raw));
+    tick=0;const at=(rest-intro.getBoundingClientRect().top)/run,x=Math.max(0,Math.min(total,(at-.025)/.94*total));
     write(Math.round(x));
-    const y=Math.max(0,raw+18);                  // the photos make room a few letters before a new line needs it
-    let i=lines.findIndex(l=>y<l.end);const l=lines[i],before=i>0?lines[i-1].bottom:0;
-    const open=i<0?full:y===0?title.offsetHeight:Math.max(title.offsetHeight,before+(l.bottom-before)*Math.min(1,(y-l.start)/(l.end-l.start)*2.5));
-    const up=Math.min(0,open-full);duo.style.transform=up>-.5?'':`translateY(${up}px)`;
   };
   const measure=()=>{
     was=-1;write(0);tale.classList.add('typing');
     full=head.offsetHeight;tale.style.setProperty('--full',full+'px');rest=parseFloat(getComputedStyle(head).top);run=intro.offsetHeight-full;
-    const top=head.getBoundingClientRect().top,range=document.createRange();lines=[];let n=0;
-    for(const p of ps){const node=p.todo.firstChild;for(let k=0;k<p.text.length;k++,n++){
-      range.setStart(node,k);range.setEnd(node,k+1);const b=range.getBoundingClientRect(),bottom=b.bottom-top,l=lines[lines.length-1];
-      if(b.width&&(!l||bottom>l.bottom+4))lines.push({start:n,end:n+1,bottom});else if(l)l.end=n+1;
-    }}
     step();
   };
   new ResizeObserver(measure).observe(head);document.fonts.ready.then(measure);addEventListener('resize',measure);
