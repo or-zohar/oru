@@ -122,6 +122,13 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .photos .ph:hover .bw{opacity:0}
 .photos .ph:hover::after{opacity:.12}
 
+/* ---------- closing words: running text in both typefaces, under the photo grid ---------- */
+.words{padding:clamp(56px,7vw,120px) var(--m) 0;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);font-size:clamp(15px,1.4vw,23px);line-height:1.28;letter-spacing:-.02em}
+.words p{max-width:34em}
+.words p+p{margin-top:1em}
+.words i,.words ul{font-family:"Dots",monospace;font-weight:400;font-style:normal;letter-spacing:0;word-spacing:.16em}
+.words ul{list-style:none}
+
 /* ---------- footer: dot-matrix mark ---------- */
 footer{margin-top:var(--space);background:var(--ink);color:var(--paper);padding-top:clamp(20px,2.3vw,36px)}
 footer .grid>*{grid-column:span 3}
@@ -148,6 +155,7 @@ footer .end{height:var(--m)}
   .flip .large{order:-1}
   .last{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto}
   .open{grid-row:auto}.tall{aspect-ratio:.66}
+  .words{grid-template-columns:1fr;gap:28px;font-size:17px}
   footer .grid>*{grid-column:span 6;margin-bottom:22px}
   footer .grid>:nth-child(even){text-align:right}
 }
@@ -232,6 +240,20 @@ footer .end{height:var(--m)}
         <figure class="ph top"><img src="assets/img/bag-black.jpg" alt="Black ORU paper bag with the logo in bare kraft" loading="lazy"><img class="bw" src="assets/img/bw/bag-black.jpg" alt="" loading="lazy"></figure>
         <figure class="ph lid"><img src="assets/img/box-dots.jpg" alt="Closed ORU box with a dotted lid" loading="lazy"><img class="bw" src="assets/img/bw/box-dots.jpg" alt="" loading="lazy"></figure>
       </div>
+    </div>
+    <div class="words">
+      <div>
+        <p>The box is for keeping things in. The bag is for taking them out. Neither is meant to stay on a shelf for long.</p>
+        <p>Our name is three simple shapes: <i>a circle for light,</i> <i>a seed for growth,</i> <i>an arch for shelter.</i> You will find them on a cap, on a box and, once you start looking, almost everywhere outside.</p>
+      </div>
+      <ul>
+        <li>Leave early.</li>
+        <li>Stay late.</li>
+        <li>Get a little lost.</li>
+        <li>Come back muddy.</li>
+        <li>Do it again.</li>
+        <li>See you outside.</li>
+      </ul>
     </div>
   </section>
 </main>
