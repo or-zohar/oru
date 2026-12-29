@@ -155,6 +155,8 @@ header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4p
 .shapes{--air:clamp(110px,14vw,260px);display:flex;flex-direction:column;gap:var(--air);padding:calc(var(--air)*1.25) 0 calc(var(--air)*.6);overflow:hidden}
 .shapes img{display:block;height:auto}
 .shapes .shirt{width:36vw;align-self:flex-end}      /* cropped on its right side, so it runs off the edge of the page */
+.shapes .lead{position:relative;display:flex;flex-direction:column}
+.shapes .lead p{position:absolute;left:var(--m);top:68%;transform:translateY(-50%);font-size:7.4vw;line-height:1;letter-spacing:-.045em;white-space:nowrap}      /* fills the empty side next to the shirt */
 .shapes .jacket{width:42vw;margin-left:12vw}
 .shapes .cap{width:24vw;align-self:flex-end;margin-right:18vw}
 
@@ -202,7 +204,7 @@ footer .end{height:var(--m)}
   .open{grid-row:auto}.tall{aspect-ratio:.66}
   .words{grid-template-columns:1fr;gap:28px;font-size:17px}
   .shapes{--air:34vw}
-  .shapes .shirt{width:62vw}.shapes .jacket{width:74vw;margin-left:var(--m)}.shapes .cap{width:50vw;margin-right:12vw}
+  .shapes .shirt{width:62vw}.shapes .lead p{position:static;transform:none;margin:14vw var(--m) 0;font-size:12.2vw}.shapes .jacket{width:74vw;margin-left:var(--m)}.shapes .cap{width:50vw;margin-right:12vw}
   footer .grid>*{grid-column:span 6;margin-bottom:22px}
   footer .grid>:nth-child(even){text-align:right}
 }
@@ -310,7 +312,10 @@ footer .end{height:var(--m)}
       </ul>
     </div>
     <div class="shapes">
-      <img class="shirt" src="assets/img/shape-shirt.webp" width="1416" height="2236" alt="Crumpled short-sleeved shirt in solid black" loading="lazy">
+      <div class="lead">
+        <img class="shirt" src="assets/img/shape-shirt.webp" width="1416" height="2236" alt="Crumpled short-sleeved shirt in solid black" loading="lazy">
+        <p>See you outside.</p>
+      </div>
       <img class="jacket" src="assets/img/shape-jacket.webp" width="1287" height="1118" alt="Hooded jacket lying open, in solid black" loading="lazy">
       <img class="cap" src="assets/img/shape-cap.webp" width="999" height="682" alt="Cap seen from the side with its cord loop, in solid black" loading="lazy">
     </div>
