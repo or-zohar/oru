@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORU</title>
+<meta name="description" content="ORU. Crafted & designed in Israel. Unisex, one size. See you outside.">
+<link rel="icon" href="assets/img/oru-logo.png">
+<style>
+@font-face{font-family:"Dx";src:url("assets/fonts/DxGrafik-SemiBold.otf") format("opentype");font-weight:600;font-display:swap}
+@font-face{font-family:"Dots";src:url("assets/fonts/TheBasics-Dots.otf") format("opentype");font-weight:400;font-display:swap}
+
+:root{color-scheme:light;
+  --paper:#ececec;
+  --ink:#0a0a0a;
+  --cols:12;
+  --gap:clamp(10px,1.4vw,22px);
+  --m:clamp(16px,2.3vw,36px);
+  --space:clamp(88px,11vw,180px);
+  --head:clamp(68px,6vw,88px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Dx",Helvetica,Arial,sans-serif;font-weight:600;font-size:15px;line-height:1.4;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--m)}
+.dt{font-family:"Dots",monospace;font-weight:400;font-size:clamp(13px,1.12vw,17px);line-height:1.2;letter-spacing:.01em}
+
+/* film grain, stronger on photos */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;background:url(assets/img/grain.png) 0 0/220px;opacity:.07}
+.ph{position:relative;overflow:hidden;background:var(--ink)}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/img/grain.png) 0 0/165px;opacity:.2}
+
+/* press G to see the grid */
+.grid-overlay{position:fixed;inset:0;pointer-events:none;z-index:100;visibility:hidden}
+.grid-overlay.on{visibility:visible}
+.grid-overlay .grid{height:100%}
+.grid-overlay span{background:rgba(255,0,0,.06);border-inline:1px solid rgba(255,0,0,.2)}
+
+/* ---------- info strip: white + difference, so it inverts over photos ---------- */
+.strip{color:#fff;mix-blend-mode:difference;display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);height:var(--head)}
+.strip .logo{margin-right:auto}
+.strip .logo img{width:clamp(100px,10.6vw,160px);filter:invert(1)}
+.strip nav{display:flex;gap:inherit}
+.strip .bag{white-space:nowrap}
+/* over the opening: plain white on the dark photos, plain ink on the pale sky */
+.strip.light,.strip.dark{mix-blend-mode:normal}
+.strip.dark{color:var(--ink)}
+.strip.dark .logo img{filter:invert(0)}
+.strip.ease,.strip.ease .logo img{transition:color 1.1s ease-in-out,filter 1.1s ease-in-out}
+header{position:absolute;inset:env(safe-area-inset-top,0px) 0 auto;z-index:50}
+header nav a:hover,.bag:hover{text-decoration:underline;text-underline-offset:4px}
+.icons{display:flex;align-items:center;gap:9px}
+.icons svg{display:block;height:15px;width:auto;fill:currentColor}
+.icons svg[fill=none]{fill:none}
+
+
+/* ---------- product: large picture, a column of small ones, two blocks of text, and the garment as pure ink running off the page ---------- */
+.item{--g:clamp(10px,1.25vw,22px);--w:clamp(300px,min(34.5vw,(100svh - var(--head) - 262px)*.915),720px);--t:calc((var(--w)/.915 - 3*var(--g))/3.18);
+  position:relative;overflow:hidden;min-height:max(100svh,calc(var(--w)/.915 + 380px));padding:calc(var(--head) + 6px) var(--m) var(--m);
+  display:grid;grid-template-columns:var(--w) minmax(0,33vw);grid-template-rows:auto 1fr;column-gap:var(--g)}
+.view{position:relative;aspect-ratio:.915;overflow:hidden;background:#dfdfdf;isolation:isolate}
+.view>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.view>.on{display:block;animation:show .45s ease}
+@keyframes show{from{opacity:0}}
+.view .flat{mix-blend-mode:multiply}
+.view video,.thumb .model{object-fit:contain;padding:4%;filter:url(#ink)}
+.view .cutout,.thumb .cutout{object-fit:cover}
+.side{position:relative;width:var(--t);z-index:1}
+.thumbs{height:calc(var(--w)/.915);overflow:hidden auto;display:flex;flex-direction:column;gap:var(--g);scrollbar-width:none;overscroll-behavior:contain}
+.thumbs::-webkit-scrollbar{display:none}
+.thumb{position:relative;flex:none;width:var(--t);aspect-ratio:1;background:#dfdfdf;isolation:isolate;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .flat{mix-blend-mode:multiply}
+.thumb::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.thumb[aria-pressed=true]::after{transform:none}
+/* the small dash under the column: there is more, press to see it */
+.more{position:absolute;left:50%;top:100%;transform:translateX(-50%);padding:9px 14px}
+.more i{display:block;width:26px;height:4px;background:var(--ink)}
+.about{padding-top:clamp(16px,1.6vw,26px);position:relative;z-index:1}
+.about h1{font-size:clamp(34px,4vw,72px);font-weight:600;line-height:1.02;letter-spacing:-.045em;margin-bottom:.28em}
+.about p{font-size:clamp(14px,1.08vw,18px);line-height:1.32;letter-spacing:-.015em}
+.about p+p{margin-top:.7em}
+.facts{padding-top:clamp(34px,3.2vw,56px)}
+.buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:1.1em}
+.buy .add{margin-left:auto;padding:8px 0;margin-block:-8px}
+.buy .add:hover{text-decoration:underline;text-underline-offset:3px}
+.tone{display:flex;flex-wrap:wrap;gap:0 .9em}
+.tone a{padding:8px 0;margin:-8px 0;opacity:.45}
+.tone a:hover,.tone a[aria-current]{opacity:1}
+.ink{position:absolute;height:auto;pointer-events:none;width:var(--iw);right:var(--ir);top:var(--it);rotate:var(--ia,0deg)}
+.spin{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.spin.held{cursor:grabbing}
+
+/* ---------- footer ---------- */
+footer{margin-top:var(--space);background:var(--ink);color:var(--paper);padding-top:clamp(20px,2.3vw,36px)}
+footer .grid>*{grid-column:span 3}
+footer .dt:last-child{text-align:right}
+footer a:hover{text-decoration:underline;text-underline-offset:3px}
+#matrix{display:block;width:calc(100% - 2*var(--m));margin:clamp(24px,3vw,48px) var(--m) 0;touch-action:pan-y}
+footer .end{height:var(--m)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);visibility:hidden;background:var(--ink);color:var(--paper);padding:14px 20px;z-index:95;pointer-events:none;white-space:nowrap}
+.toast.show{visibility:visible}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view>.on{animation:none}}
+/* upright tablets: the ink drawing moves under the text */
+@media (min-width:761px) and (max-aspect-ratio:1/1){
+  .item{--w:min(50vw,640px);min-height:0;grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto;padding-bottom:0}
+  .ink{position:relative;grid-column:1/-1;justify-self:end;right:auto;top:auto;width:calc(var(--pw)*.62);margin:7vw calc(-1*var(--m)) 0 0}
+}
+@media (max-width:760px){
+  :root{--head:64px}
+  .strip{gap:12px}
+  .item{--w:calc(100vw - 2*var(--m));--t:calc((var(--w) - 3*var(--g))/3.25);display:block;min-height:0;padding-bottom:0}
+  .side{width:auto;margin-top:var(--g)}
+  .thumbs{height:auto;flex-direction:row;overflow:auto hidden}
+  .about{padding-top:34px}.about h1{font-size:12vw}.about p{font-size:16px}
+  .facts{padding-top:26px}
+  .ink{position:relative;display:block;right:auto;top:auto;width:var(--pw,96vw);margin:64px 0 0 var(--px,18vw)}
+  footer{margin-top:72px}
+  footer .grid>*{grid-column:span 6;margin-bottom:22px}
+  footer .grid>:nth-child(even){text-align:right}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1135 0 0 1 0"/></filter></svg>
+<header class="strip grid">
+  <a class="logo" href="index.html" aria-label="ORU home"><img src="assets/img/oru-logo.png" alt="ORU"></a>
+  <nav><a href="index.html#shop">Shop</a><a href="index.html#about">About</a></nav>
+  <button class="bag" id="bag">Bag <span id="bagcount">(0)</span></button>
+</header>
+
+<main>
+  <section class="item" id="item">
+    <div class="view" id="view"></div>
+    <div class="side"><div class="thumbs" id="thumbs" role="group" aria-label="Pictures"></div><button class="more" id="more" aria-label="More pictures"><i></i></button></div>
+    <div class="about" id="text"><h1 id="name"></h1></div>
+    <div class="about facts" id="facts"><div class="buy dt"><span class="tone" id="tone"></span><span id="price"></span><button class="add" id="add">Add +</button></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="grid">
+    <div><span class="icons" aria-hidden="true">
+        <svg viewBox="0 0 3 2"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/></svg>
+        <svg viewBox="0 0 2 2"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/></svg>
+        <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="10" cy="4.4" rx="8.8" ry="3.3"/><ellipse cx="10" cy="12" rx="8.8" ry="3.3"/><ellipse cx="10" cy="19.6" rx="8.8" ry="3.3"/></svg>
+        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><line x1="10" y1="0" x2="10" y2="20"/><line x1="0" y1="10" x2="20" y2="10"/><line x1="3" y1="3" x2="17" y2="17"/><line x1="17" y1="3" x2="3" y2="17"/></svg>
+      </span></div>
+    <p class="dt">Crafted &amp; designed<br>@ [Israel]</p>
+    <p class="dt">31° 46' N<br>35° 13' E</p>
+    <p class="dt"><a href="#">Instagram</a><br><a href="#">Shipping</a><br><a href="#">Contact</a></p>
+  </div>
+  <canvas id="matrix" role="img" aria-label="ORU, drawn in dots"></canvas>
+  <div class="end"></div>
+</footer>
+<div class="toast dt" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// every product: pictures, the ink drawing and where it sits, and the words. to change a text, change it here
+const I='assets/img/',D=I+'item/',V='assets/video/';
+const box={src:I+'box-kraft-open.jpg',alt:'Kraft ORU box, open, with See you outside printed on the floor'},bag={src:I+'bag-kraft.jpg',alt:'Kraft ORU paper bag'};
+const flat=(src,alt)=>({src:I+src,alt,flat:1}),model=(file,poster,alt)=>({video:V+file,src:V+poster,alt});
+const ink={
+  cap:{src:D+'ink-cap.webp',w:1998,h:1364,alt:'The cap from the side, in solid black',css:'--iw:44vw;--ir:1.5vw;--it:15vh;--pw:90vw;--px:2vw'},
+  hoodie:{src:D+'ink-hoodie.webp',w:1736,h:2000,alt:'The hoodie in solid black',css:'--iw:37vw;--ir:-9vw;--it:12vh;--ia:7deg;--pw:100vw;--px:14vw'},
+  shell:{src:D+'ink-shell.webp',w:2059,h:1789,alt:'The shell lying open, in solid black',css:'--iw:50vw;--ir:-10vw;--it:12vh;--pw:104vw;--px:12vw'},
+  tee:{src:I+'shape-shirt.webp',w:1416,h:2236,alt:'A crumpled shirt in solid black, running off the page',css:'--iw:35vw;--ir:0vw;--it:9vh;--pw:74vw;--px:calc(26vw - var(--m))'},
+  pants:{src:D+'ink-pants.webp',w:1093,h:2000,alt:'The trousers in solid black',css:'--iw:30vw;--ir:-2vw;--it:10vh;--ia:-11deg;--pw:72vw;--px:20vw'},
+  key:{src:I+'shape-keychain.webp',w:1000,h:1800,alt:'Ink drawing of the keychain',css:'--iw:27vw;--ir:4vw;--it:11vh;--pw:64vw;--px:18vw'}
+};
+const cap={name:'Camp Cap',price:'$49',ink:ink.cap,tones:{'cap-dusk':'Dusk','cap-stone':'Stone','cap-bone':'Bone'},
+  text:['A low, soft cap for long days. The front holds its shape, the sides are open mesh, and the brim is just wide enough to keep the sun out of your eyes.','Pack it flat, pull it back into shape, and go.'],
+  facts:['Mesh on both sides, so air moves through. A cord loop at the back with a small lock: slide it one way to tighten, the other to let go.','One size, unisex. The square on the front is the O from our name.']};
+const key=(tone)=>({name:'Keychain',tone,price:'$25',ink:ink.key,tones:{'keychain-dusk':'Dusk','keychain-moss':'Moss','keychain-sand':'Sand','keychain-black':'Black'},
+  text:['Everything you need to get back in, once you have been out long enough. A carabiner, a braided cord and a square tag cut with our circle.','Clip it to a belt loop, a bag or a branch.'],
+  facts:['Carabiner, knotted cord, metal tag and a string of clear beads. The cord comes in four colours.','Keys not included. Neither is the door.'],
+  shots:[flat('key-'+tone.toLowerCase()+'.jpg','Keychain with a '+tone.toLowerCase()+' cord'),{src:D+'pd-key.jpg',alt:'Keychain hanging from a belt loop in the forest'},...['Dusk','Moss','Sand','Black'].filter(t=>t!==tone).slice(0,2).map(t=>flat('key-'+t.toLowerCase()+'.jpg','Keychain with a '+t.toLowerCase()+' cord')),box]});
+const cap3d=model('camp-cap.mp4?v=2','camp-cap.png?v=2','Line-drawn 3D model of the camp cap. Drag to turn it');
+const items={
+  'cap-dusk':{...cap,tone:'Dusk',shots:[flat('cap-pink.jpg?v=3','Camp cap in dusk pink'),{src:D+'pd-dusk.jpg',alt:'Camp cap in dusk pink, worn in the forest'},cap3d,{src:I+'hero-pink-cap.jpg?v=2',alt:'Model standing in tall grass in the dusk pink cap'},box]},
+  'cap-stone':{...cap,tone:'Stone',shots:[flat('cap-grey.jpg?v=3','Camp cap in stone grey'),{src:D+'pd-mosscap.jpg',alt:'Camp cap in stone grey, worn, from the side'},cap3d,{src:I+'grey-cap-river.jpg',alt:'Model crouching by a river in the stone grey cap'},box]},
+  'cap-bone':{...cap,tone:'Bone',shots:[flat('cap-cream.jpg?v=3','Camp cap in bone'),{src:D+'pd-field.jpg',alt:'Camp cap in bone, worn, from behind'},cap3d,{src:I+'ed-field.jpg',alt:'Person walking through a field in the bone cap'},box]},
+  hoodie:{name:'Heavy Hoodie',tone:'Washed Black',price:'$115',ink:ink.hoodie,
+    text:['The one you put on when the fire goes down. Thick, quiet and roomy, with a hood deep enough to disappear into.','It starts out washed, so it already feels like yours.'],
+    facts:['Dropped shoulders, wide sleeves and one big pocket at the front. No drawstrings, nothing to lose.','One size, unisex. Wear it loose, or over everything else.'],
+    shots:[flat('hoodie.jpg','Heavy hoodie in washed black'),{src:I+'ed-moss.jpg',alt:'Heavy hoodie worn on a mossy rock'},model('hoodie-turntable.mp4','hoodie-poster.png','Line-drawn 3D model of the hoodie. Drag to turn it'),{src:I+'grey-cap-river.jpg',alt:'Heavy hoodie worn by a river'},box]},
+  shell:{name:'Rain Shell',tone:'Pale Moss',price:'$150',ink:ink.shell,
+    text:['For the days that cannot make up their mind. A light layer that folds down to almost nothing and comes out when the sky turns.','Pale enough to be seen, quiet enough to belong.'],
+    facts:['Full zip, a high collar that becomes a hood, and two zipped pockets where your hands already are.','One size, unisex. Cut wide, to go over a hoodie.'],
+    shots:[flat('jacket.jpg','Rain shell in pale moss'),{src:D+'pd-dusk.jpg',alt:'Rain shell worn in the forest'},model('jacket-turntable.mp4','jacket-poster.png','Line-drawn 3D model of the shell. Drag to turn it'),{src:I+'hero-pink-cap.jpg?v=2',alt:'Rain shell worn in tall grass'},box]},
+  tee:{name:'Oversized Tee',tone:'White',price:'$45',ink:ink.tee,
+    text:['A plain white tee, with room to move. It hangs away from the body, so it works at noon in a field and at midnight on a roof.','Grass stains are part of the design.'],
+    facts:['Wide body, dropped shoulders and sleeves that reach the elbow. No print, no label on the outside.','One size, unisex.'],
+    shots:[{src:I+'tee-white.webp',alt:'Oversized tee in white',cutout:1},{src:D+'pd-tee.jpg',alt:'Oversized tee in white, from behind'},{src:I+'ed-field.jpg',alt:'Oversized tee worn in a green field'},{src:I+'hero/field.jpg',alt:'Walking away through a field in the oversized tee'},box]},
+  pants:{name:'Oversized Pants',tone:'Black',price:'$95',ink:ink.pants,
+    text:['Wide from the hip to the ground. Made for sitting on rocks, climbing over fences and taking the long way home.','They look better the less careful you are.'],
+    facts:['A straight, loose leg, five pockets and belt loops strong enough for a carabiner.','One size, unisex.'],
+    shots:[flat('pants-black.jpg','Oversized pants in black'),{src:D+'pd-pants.jpg',alt:'Black pants worn in tall grass, with a keychain on the belt loop'},{src:D+'pd-moss.jpg',alt:'Black pants worn on a mossy rock'},{src:I+'hero-pink-cap.jpg?v=2',alt:'Black pants worn in the forest'},box]},
+  'keychain-dusk':key('Dusk'),'keychain-moss':key('Moss'),'keychain-sand':key('Sand'),'keychain-black':key('Black')
+};
+
+const asked=new URLSearchParams(location.search).get('item'),id=Object.hasOwn(items,asked)?asked:'cap-stone',it=items[id];
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+document.title=it.name+', '+it.tone+' | ORU';
+$('name').textContent=it.name;$('price').textContent=it.price;
+it.text.forEach(t=>$('text').append(el('p',{textContent:t})));it.facts.forEach(t=>$('facts').append(el('p',{textContent:t})));
+if(it.tones)Object.entries(it.tones).forEach(([k,t])=>{const a=el('a',{href:'product.html?item='+k,textContent:t});if(k===id)a.setAttribute('aria-current','true');$('tone').append(a)});
+else $('tone').textContent=it.tone;
+const stain=el('img',{className:'ink',src:it.ink.src,width:it.ink.w,height:it.ink.h,alt:it.ink.alt});stain.style.cssText=it.ink.css;$('item').append(stain);
+
+// pictures: the column picks what the large frame shows. the 3D model turns there, and can be turned by hand
+const kind=s=>s.video?'model':s.flat?'flat':s.cutout?'cutout':'';
+const views=it.shots.map((s,i)=>s.video
+  ?el('video',{className:'spin',src:s.video,poster:s.src,muted:true,loop:true,playsInline:true,preload:'none',ariaLabel:s.alt})
+  :el('img',{className:kind(s),alt:s.alt,...(i?{loading:'lazy'}:{}),src:s.src}));
+views.forEach(v=>$('view').append(v));
+const thumbs=it.shots.map((s,i)=>{const b=el('button',{className:'thumb'},el('img',{className:kind(s),src:s.src,alt:''}));b.setAttribute('aria-label',s.alt);b.addEventListener('click',()=>pick(i));$('thumbs').append(b);return b});
+const pick=n=>{views.forEach((v,i)=>v.classList.toggle('on',i===n));thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));};
+pick(0);
+$('more').addEventListener('click',()=>{const t=$('thumbs'),row=t.scrollWidth>t.clientWidth+4,end=row?t.scrollLeft+t.clientWidth>t.scrollWidth-8:t.scrollTop+t.clientHeight>t.scrollHeight-8;t.scrollTo({top:end?0:t.scrollHeight,left:end?0:t.scrollWidth,behavior:still?'auto':'smooth'})});
+
+// 3D cap and hoodie: each loads and turns only while it is on screen; both stay still with reduced motion
+if(!still){
+  const spin=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{v.near=on;if(!on)v.halt?.();on&&!v.held&&!v.coast?v.play().catch(()=>{}):v.pause()}),{rootMargin:'200px'});
+  document.querySelectorAll('.spin').forEach(v=>spin.observe(v));
+}
+// they turn 10% faster than filmed, and can be turned by hand: press and drag sideways. dragging across the picture is half a turn.
+// a quick flick keeps its speed, then eases back to the usual turn; flicking again while it still spins adds to it
+document.querySelectorAll('.spin').forEach(v=>{
+  const usual=1.1,top=26;v.defaultPlaybackRate=v.playbackRate=usual;       // speeds are in film seconds per second; ten are one full turn
+  let x0=0,t0=0,at=0,want=null,trail=[],speed=0,left=0,down=0,loop=0;
+  const seek=()=>{if(want===null||v.seeking||!v.duration)return;const d=v.duration,t=((want%d)+d)%d;want=null;v.currentTime=Math.min(t,d-.02)};   // one jump at a time, always to the newest position
+  const go=t=>{at=want=t;seek()},play=()=>{if(!still&&v.near)v.play().catch(()=>{})};
+  v.halt=()=>{cancelAnimationFrame(loop);v.coast=false};
+  v.addEventListener('seeked',seek);v.addEventListener('loadedmetadata',seek);
+  v.addEventListener('pointerenter',()=>{if(v.preload==='none')v.preload='auto'});
+  v.addEventListener('pointerdown',e=>{
+    if(e.button)return;left=v.coast?speed:0;t0=at=v.coast?at:v.currentTime;v.halt();v.held=true;v.setPointerCapture(e.pointerId);v.pause();
+    x0=e.clientX;down=performance.now();trail=[[down,t0]];v.classList.add('held');
+  });
+  v.addEventListener('pointermove',e=>{
+    if(!v.held)return;const now=performance.now();go(t0+(e.clientX-x0)/v.clientWidth*(v.duration||10)/2);
+    trail.push([now,at]);while(trail.length>2&&now-trail[0][0]>90)trail.shift();
+  });
+  const drop=()=>{
+    if(!v.held)return;v.held=false;v.classList.remove('held');
+    const now=performance.now(),[t1,a1]=trail[0],[t2,a2]=trail[trail.length-1];
+    speed=now-t2>70||t2-t1<8?0:(a2-a1)/(t2-t1)*1000;                          // how fast the hand moved just before letting go
+    if(speed*left>0&&now-down<350)speed+=left*.7;
+    speed=Math.max(-top,Math.min(top,speed));
+    if(still||!v.near||Math.abs(speed-usual)<1.2)return play();
+    v.coast=true;let then=now;
+    const roll=n=>{
+      const s=Math.min(.05,Math.max(0,(n-then)/1000));then=n;speed=usual+(speed-usual)*Math.exp(-s/1.3);go(at+speed*s);
+      if(Math.abs(speed-usual)<.12){v.halt();play()}else loop=requestAnimationFrame(roll);
+    };
+    loop=requestAnimationFrame(roll);
+  };
+  v.addEventListener('pointerup',drop);v.addEventListener('pointercancel',drop);v.addEventListener('lostpointercapture',drop);
+});
+
+// footer: the mark in dots, on the same 25-dot tiles as the poster. dots flip near the pointer
+const cv=$('matrix'),cx=cv.getContext('2d'),N=75;let px=-99,py=-99,M=0;
+const solid=(c,r)=>{                           // r counted from the top of the mark
+  if(r<0)return false;const t=c/25|0,lx=c%25;if(lx===24)return false;
+  const x=(lx+.5)/3,y=(r+.5)/3,h=(a,b,k)=>(x-a)**2+(y-b)**2<k*k;
+  if(t===0)return !h(4,4,3);
+  if(t===1)return !(h(4,2,1)||h(5,8,2)||(x>6&&Math.abs(y-4.17)<.17));
+  return !(x>.67&&x<6&&(y<4||h(3.33,4,2.67)));
+};
+const paint=()=>{
+  const w=cv.clientWidth,s=w/N,above=w<640?14:6,R=24+above,k=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(w*k)||M!==R){cv.width=Math.round(w*k);cv.height=Math.round(R*s*k);cv.style.height=R*s+'px';M=R}
+  cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,w,R*s);cx.fillStyle='#ececec';cx.beginPath();
+  for(let r=0;r<R;r++)for(let c=0;c<N;c++){
+    const x=(c+.5)*s,y=(r+.5)*s;let on=solid(c,r-above);
+    if((x-px)**2+(y-py)**2<(s*5)**2)on=!on;
+    const q=on?s*.47:Math.max(s*.07,.5);cx.moveTo(x+q,y);cx.arc(x,y,q,0,7);
+  }
+  cx.fill();
+};
+let pf=0;const repaint=()=>{pf=pf||requestAnimationFrame(()=>{pf=0;paint()})};
+cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;repaint()});
+cv.addEventListener('pointerleave',()=>{px=py=-99;repaint()});
+paint();
+addEventListener('resize',repaint);
+
+// bag: the count is kept while you move between pages
+let count=0,tt;const toast=$('toast'),show=()=>$('bagcount').textContent='('+count+')';
+const read=()=>{try{count=+sessionStorage.getItem('oru-bag')||0}catch{}show()};read();addEventListener('pageshow',read);
+const say=t=>{toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+$('add').addEventListener('click',()=>{count++;try{sessionStorage.setItem('oru-bag',count)}catch{}show();say(it.name+', '+it.tone+': added to bag')});
+$('bag').addEventListener('click',()=>say(count?count+' item'+(count>1?'s':'')+' in your bag':'Your bag is empty'));
+}
+</script>
+</body>
+</html>
